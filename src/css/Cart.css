@@ -1,0 +1,327 @@
+/* === Variables / Base === */
+:root {
+  --bg: #f5f6fa;
+  --card-bg: #ffffff;
+  --radius: 8px;
+  --accent: #007bff;
+  --muted-light: #6c757d;
+  --text: #222;
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  --btn-hover: rgba(0, 123, 255, 0.1);
+}
+
+/* === Container / Typography === */
+.cart-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.cart-container h2 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+.cart-container p {
+  margin: 4px 0;
+}
+
+/* === Alerts / Messages === */
+.alert-info {
+  background-color: #e7f1ff;
+  border: 1px solid #cfe2ff;
+  color: #084298;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.alert-secondary {
+  background-color: #f4f4f4;
+  border: 1px solid #ccc;
+  color: #555;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+/* === Table === */
+.table-responsive {
+  margin-top: 16px;
+}
+.card {
+  border-radius: 8px;
+  background-color: var(--card-bg);
+}
+
+.table {
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  color: var(--text);
+  margin-bottom: 0;
+}
+
+.table thead {
+  background: #f1f1f1;
+  border-bottom: 1px solid var(--border);
+}
+
+.table thead th {
+  color: #333;
+  font-weight: 600;
+  padding: 12px 16px;
+  border: none;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table td,
+.table th {
+  vertical-align: middle !important;
+  padding: 12px 16px;
+  border: none;
+  font-size: 0.95rem;
+}
+
+.table .text-muted {
+  color: #888 !important;
+}
+
+/* Product cell */
+.table img {
+  border-radius: 6px;
+  object-fit: cover;
+  display: inline-block;
+  margin-right: 12px;
+}
+
+/* Quantity controls */
+.btn-outline-secondary {
+  background: transparent;
+  border: 1px solid #aaa;
+  color: var(--text);
+  padding: 4px 10px;
+  border-radius: 6px;
+  line-height: 1;
+  font-size: 0.9rem;
+  min-width: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.btn-outline-secondary:hover {
+  background: var(--btn-hover);
+}
+
+/* Remove button */
+.btn-danger {
+  background: #d9534f;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.btn-danger:hover {
+  filter: brightness(1.08);
+}
+
+/* Primary action */
+.btn-primary {
+  background: var(--accent);
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: 500;
+  box-shadow: 0 12px 26px rgba(0, 123, 255, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(0, 123, 255, 0.4);
+}
+
+/* === Summary / GST breakdown === */
+.summary-breakdown {
+  background: var(--card-bg);
+  padding: 20px 24px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  min-width: 280px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.summary-breakdown p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+
+.summary-breakdown h4 {
+  margin-top: 10px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Promo input */
+.summary-breakdown input[type="text"] {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 12px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+/* === Responsive === */
+@media (max-width: 992px) {
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    background: var(--card-bg);
+  }
+
+  .table tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    position: relative;
+  }
+
+  .table tbody td:before {
+    content: attr(data-label);
+    font-weight: 600;
+    flex: 0 0 110px;
+    margin-right: 8px;
+    color: #888;
+  }
+
+  .summary-breakdown {
+    width: 100%;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-container {
+    padding: 16px;
+  }
+}
+/* Cart.css */
+
+/* Container styling */
+.cart-container {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Cart title */
+.cart-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Table styling */
+.table {
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+/* Image thumbnail */
+.cart-item-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Summary box styling */
+.summary-breakdown {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.summary-breakdown h5 {
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Input and button styles */
+.summary-breakdown input[type="text"] {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.summary-breakdown button {
+  border-radius: 6px;
+  padding: 10px 16px;
+}
+
+/* Total price bold */
+.summary-breakdown h4 {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* Responsive tweaks */
+@media (max-width: 992px) {
+  .cart-title {
+    text-align: center;
+  }
+
+  .cart-item-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .summary-breakdown {
+    margin-top: 30px;
+  }
+}

@@ -1,0 +1,137 @@
+/* -------- RESET -------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #1e2a38; /* deep navy text */
+  background-color: #f9fafd; /* very light gray-blue background */
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* -------- MAIN CONTAINER -------- */
+.main-container {
+  flex: 1;
+  padding: 0;
+  min-height: calc(100vh - 140px);
+  background-color: #ffffff; /* white card background */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* -------- FOOTER -------- */
+.footer {
+  background: #f1f3f5; /* soft light gray */
+  color: #1e2a38;
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: auto;
+  border-top: 4px solid #ced4da; /* light gray border */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-content p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* -------- HELPERS -------- */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.1rem;
+  color: #1e2a38;
+}
+
+.loading::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid #1f80e0; /* primary blue */
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-left: 10px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error {
+  color: #c0392b;
+  background: #fef0f0;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  margin: 1rem 0;
+  font-weight: 500;
+}
+
+/* Inputs and Buttons */
+input, select, textarea {
+  font-family: inherit;
+  border-radius: 8px;
+  transition: 0.3s;
+  border: 1px solid #ced4da;
+  background-color: #ffffff;
+  color: #1e2a38;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.3s;
+  background-color: #1f80e0;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+}
+
+button:hover {
+  background-color: #1667c1;
+}
+
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+a:focus {
+  outline: 3px solid rgba(31, 128, 224, 0.3);
+  outline-offset: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+}

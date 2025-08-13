@@ -1,0 +1,162 @@
+/* Global Dark Theme */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0f0f0f;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Animated Background Wrapper */
+.registerDiv {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(-45deg, #00e5ff, #00c3ff, #00ff8c, #00e5ff);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Keyframes for animated gradient */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Register Form Container */
+.register-container {
+  max-width: 400px;
+  width: 90%;
+  padding: 40px;
+  background-color: #1a1a1a; /* Solid dark background */
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+  text-align: center;
+  color: #ffffff;
+  animation: slideFadeIn 1s ease forwards;
+  transform: translateY(50px);
+  opacity: 0;
+}
+
+/* Slide and fade animation */
+@keyframes slideFadeIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Title Animation */
+.register-title {
+  margin-bottom: 25px;
+  font-size: 30px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #00e5ff, #00ff8c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowTitle 3s infinite alternate;
+}
+
+@keyframes glowTitle {
+  0% {
+    text-shadow: 0 0 10px #00e5ff;
+  }
+  100% {
+    text-shadow: 0 0 20px #00ff8c, 0 0 40px #00e5ff;
+  }
+}
+
+/* Input fields */
+.register-input {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 12px 0;
+  background-color: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.register-input:focus {
+  outline: none;
+  border-color: #00e5ff;
+  box-shadow: 0 0 12px #00e5ff;
+  background-color: #222;
+}
+
+/* Button */
+.register-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  background: linear-gradient(90deg, #00e5ff, #00ff8c);
+  border: none;
+  border-radius: 10px;
+  color: #000;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  animation: pulseButton 1.5s infinite;
+  transition: transform 0.3s ease;
+}
+
+.register-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 18px #00e5ff, 0 0 24px #00ff8c;
+}
+
+/* Button Pulse Animation */
+@keyframes pulseButton {
+  0% {
+    box-shadow: 0 0 8px #00e5ff;
+  }
+  50% {
+    box-shadow: 0 0 20px #00ff8c, 0 0 30px #00e5ff;
+  }
+  100% {
+    box-shadow: 0 0 8px #00e5ff;
+  }
+}
+
+/* Error / Success Message */
+.register-message {
+  margin-top: 15px;
+  color: #ff4f4f;
+  font-weight: bold;
+  animation: fadeInText 0.5s ease-in-out;
+}
+
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+  .register-container {
+    margin: 20px;
+    padding: 30px;
+  }
+
+  .register-title {
+    font-size: 24px;
+  }
+
+  .register-button {
+    font-size: 16px;
+  }
+}
