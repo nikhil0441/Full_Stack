@@ -3,6 +3,26 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../css/Dashboard.css";
 import { FiMenu, FiX, FiPlusSquare, FiPackage } from "react-icons/fi";
+import { Bar } from "react-chartjs-2";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from "chart.js";
+
+// Register Chart.js modules
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 function DashboardLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -16,6 +36,26 @@ function DashboardLayout({ children }) {
   const handleLogout = () => {
     localStorage.clear();
     navigate("/login");
+  };
+
+  // Dummy data for chart
+  const chartData = {
+    labels: ["Products", "Orders"],
+    datasets: [
+      {
+        label: "Count",
+        data: [12, 8], // Example numbers, replace with real API data
+        backgroundColor: ["#36A2EB", "#FF6384"],
+      },
+    ],
+  };
+
+  const chartOptions = {
+    responsive: true,
+    plugins: {
+      legend: { position: "top" },
+      title: { display: true, text: "Dashboard Overview" },
+    },
   };
 
   return (
@@ -61,7 +101,14 @@ function DashboardLayout({ children }) {
       </div>
 
       {/* Right Side - Page Content */}
-      <div className="dashboard-main">{children}</div>
+      <div className="dashboard-main">
+        {children}
+
+        {/* Chart Section */}
+        <div className="dashboard-chart mt-5">
+          <Bar data={chartData} options={chartOptions} />
+        </div>
+      </div>
     </div>
   );
 }

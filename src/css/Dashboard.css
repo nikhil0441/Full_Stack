@@ -236,6 +236,23 @@
   font-family: "Poppins", sans-serif;
 }
 
+/* Chart container */
+.dashboard-chart {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+  margin-top: 2rem;
+  height: 400px; /* Fixed height for chart visibility */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-chart canvas {
+  max-width: 100%;
+  height: 100% !important; /* Force canvas to fill container */
+}
 
 @media (max-width: 480px) {
   .dashboard-title {

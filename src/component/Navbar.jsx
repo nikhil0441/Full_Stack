@@ -15,13 +15,9 @@ import {
   FaHeadphones,
   FaRegClock,
 } from "react-icons/fa";
-import { FaBoxes } from "react-icons/fa"; // Add this at the top
-
-import { FiGrid } from "react-icons/fi"; // for Dashboard icon
-
-import {FiPlusSquare } from "react-icons/fi";
-
-
+import { FaBoxes } from "react-icons/fa";
+import { FiGrid } from "react-icons/fi";
+import { FiPlusSquare } from "react-icons/fi";
 import { FiLogIn, FiLogOut, FiShoppingCart, FiMenu, FiX } from "react-icons/fi";
 import "../css/Navbar.css";
 
@@ -41,7 +37,7 @@ function Navbar({ username, cartCount, handleLogout }) {
     hover: { scale: 1.07, transition: { type: "spring", stiffness: 250 } },
   };
 
-  // NEW: Hamburger state
+  // Hamburger state
   const [menuOpen, setMenuOpen] = useState(false);
   const handleNavLinkClick = () => setMenuOpen(false);
 
@@ -63,7 +59,7 @@ function Navbar({ username, cartCount, handleLogout }) {
           </motion.div>
         </div>
 
-        {/* NEW: Hamburger Icon for mobile */}
+        {/* Hamburger Icon for mobile */}
         <button
           className="hamburger-btn"
           onClick={() => setMenuOpen((o) => !o)}
@@ -79,7 +75,7 @@ function Navbar({ username, cartCount, handleLogout }) {
               <li>
                 <motion.div whileHover="hover" variants={linkVariants}>
                   <Link
-                    to="/category/phone"
+                    to="/products/phone"
                     className="nav-link icon-only"
                     title="Phones"
                     onClick={handleNavLinkClick}
@@ -91,7 +87,7 @@ function Navbar({ username, cartCount, handleLogout }) {
               <li>
                 <motion.div whileHover="hover" variants={linkVariants}>
                   <Link
-                    to="/category/watch"
+                    to="/products/watch"
                     className="nav-link icon-only"
                     title="Watches"
                     onClick={handleNavLinkClick}
@@ -103,7 +99,7 @@ function Navbar({ username, cartCount, handleLogout }) {
               <li>
                 <motion.div whileHover="hover" variants={linkVariants}>
                   <Link
-                    to="/category/tv"
+                    to="/products/tv"
                     className="nav-link icon-only"
                     title="TVs"
                     onClick={handleNavLinkClick}
@@ -115,7 +111,7 @@ function Navbar({ username, cartCount, handleLogout }) {
               <li>
                 <motion.div whileHover="hover" variants={linkVariants}>
                   <Link
-                    to="/category/earbuds"
+                    to="/products/earbuds"
                     className="nav-link icon-only"
                     title="Earbuds"
                     onClick={handleNavLinkClick}
@@ -127,7 +123,7 @@ function Navbar({ username, cartCount, handleLogout }) {
               <li>
                 <motion.div whileHover="hover" variants={linkVariants}>
                   <Link
-                    to="/category/laptop"
+                    to="/products/laptop"
                     className="nav-link icon-only"
                     title="Laptops"
                     onClick={handleNavLinkClick}
@@ -162,7 +158,7 @@ function Navbar({ username, cartCount, handleLogout }) {
                   <Link
                     className="nav-link icon-only"
                     to="/products"
-                    title="Products"
+                    title="All Products"
                     onClick={handleNavLinkClick}
                   >
                     <FiShoppingCart size={18} />
