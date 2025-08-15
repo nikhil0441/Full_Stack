@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import Carousel from "react-bootstrap/Carousel";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -13,6 +13,8 @@ import img8 from "../assets/iphone8.jpg";
 import img9 from "../assets/iphone9.jpg";
 import img10 from "../assets/iphone10.jpg";
 import promoVideo from "../assets/xlarge_2x.mp4";
+import imgFeature1 from "../assets/images2.jpeg";
+import imgFeature2 from "../assets/react1.jpg"; 
 
 import "../css/HomePage.css";
 import API from "./api";
@@ -93,30 +95,23 @@ function ProductCard({ product, delay }) {
 
           <div className="product-specs">
             <div className="spec">
-              <span className="label">Battery:</span>{" "}
-              <span>{product.battery || "—"}</span>
+              <span className="label">Battery:</span> {product.battery || "—"}
             </div>
             <div className="spec">
-              <span className="label">Display:</span>{" "}
-              <span>{product.display || "—"}</span>
+              <span className="label">Display:</span> {product.display || "—"}
             </div>
             <div className="spec">
-              <span className="label">Camera:</span>{" "}
-              <span>{product.camera || "—"}</span>
+              <span className="label">Camera:</span> {product.camera || "—"}
             </div>
             <div className="spec">
               <span className="label">Network:</span>{" "}
-              <span>{product.network?.join(", ") || "N/A"}</span>
+              {product.network?.join(", ") || "N/A"}
             </div>
           </div>
 
           {product.description && (
             <p className="product-description">{product.description}</p>
           )}
-
-          <Link to={`/product/${product.id}`} className="view-button">
-            View Details
-          </Link>
         </div>
       </div>
     </div>
@@ -167,6 +162,7 @@ export default function HomePage() {
 
   return (
     <div className="homepage-container">
+      {/* Carousel */}
       <Carousel fade interval={3000} pause={false}>
         <Carousel.Item>
           <img src={img1} className="d-block w-100" alt="iPhone 15 Pro" />
@@ -191,6 +187,7 @@ export default function HomePage() {
         </Carousel.Item>
       </Carousel>
 
+      {/* Offer Banner */}
       <div className="offer-banner" data-aos="fade-right">
         <h6 className="offer-text">
           Get iPhone 16 from just ₹6325.00/mo. for up to 12 mo.‡ with No Cost
@@ -198,6 +195,7 @@ export default function HomePage() {
         </h6>
       </div>
 
+      {/* Video Section */}
       <div className="video-section" data-aos="zoom-in">
         <video
           src={promoVideo}
@@ -212,7 +210,66 @@ export default function HomePage() {
         </video>
       </div>
 
-      {/* Feature Section with Flip */}
+
+
+
+      {/* offers */}
+      <div className="apple-features-section">
+        <h2
+          className="features-title"
+          data-aos="fade-down"
+          data-aos-duration="1000"
+        >
+          The Apple experience.{" "}
+          <span>Do even more with Apple products and services.</span>
+        </h2>
+
+        <div className="features-grid">
+          {/* Feature 1 */}
+          <div className="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <div className="feature-media">
+              <img src={imgFeature1} alt="Apple Intelligence" />
+            </div>
+            <div className="feature-text">
+              <h3>
+                <span className="highlight">Apple Intelligence.</span>
+              </h3>
+              <p>Write, express yourself and get things done effortlessly.</p>
+            </div>
+          </div>
+
+          {/* Feature 2 */}
+          <div className="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <div className="feature-media">
+              <img src={imgFeature2} alt="Apple Store App" />
+            </div>
+            <div className="feature-text">
+              <h3>Let them know it’s on the way.</h3>
+              <p>
+                Send a digital gift message that’s easy to schedule, fun to give
+                and fun to get.
+              </p>
+            </div>
+          </div>
+
+          {/* Feature 3 */}
+          {/* <div className="feature-card" data-aos="fade-up" data-aos-delay="300">
+            <div className="feature-media">
+              <div className="feature-icons">
+                <img src={iconMusic} alt="Music" />
+                <img src={iconTV} alt="TV" />
+                <img src={iconArcade} alt="Arcade" />
+                <img src={iconiCloud} alt="iCloud" />
+              </div>
+            </div>
+            <div className="feature-text">
+              <h3>Four Apple services. One easy subscription.</h3>
+            </div>
+          </div> */}
+        </div>
+      </div>
+
+      {/* Featured Products Section */}
       <div className="featured-products-section" data-aos="fade-up">
         <h2 className="featured-products-title">Get to know iPhone.</h2>
         <div className="feature-grid">
@@ -225,38 +282,38 @@ export default function HomePage() {
               onClick={() =>
                 setFlippedIndex(flippedIndex === index ? null : index)
               }
-              data-aos="fade-up"
-              data-aos-delay={index * 150}
             >
               <div className="card-inner">
                 {/* Front */}
                 <div className="card-front">
-                  <div className="image-container">
-                    <img src={img} alt={`Feature ${index + 1}`} />
-                    <div className="overlay-text">
-                      <h2>
-                        {
-                          [
-                            "Apple Intelligence",
-                            "Cutting-Edge Cameras",
-                            "Chip and Battery Life",
-                            "Innovation",
-                            "Privacy",
-                          ][index]
-                        }
-                      </h2>
-                      <h3>
-                        {
-                          [
-                            "AI-opening possibilities.1",
-                            "Picture your best photos and videos.",
-                            "Fast that lasts.",
-                            "Beautiful and durable, by design",
-                            "Your data. Just where you want it.",
-                          ][index]
-                        }
-                      </h3>
-                    </div>
+                  <img
+                    src={img}
+                    alt={`Feature ${index + 1}`}
+                    className="card-image"
+                  />
+                  <div className="overlay-text">
+                    <h2>
+                      {
+                        [
+                          "Apple Intelligence",
+                          "Cutting-Edge Cameras",
+                          "Chip and Battery Life",
+                          "Innovation",
+                          "Privacy",
+                        ][index]
+                      }
+                    </h2>
+                    <h3>
+                      {
+                        [
+                          "AI-opening possibilities.1",
+                          "Picture your best photos and videos.",
+                          "Fast that lasts.",
+                          "Beautiful and durable, by design",
+                          "Your data. Just where you want it.",
+                        ][index]
+                      }
+                    </h3>
                   </div>
                 </div>
 
@@ -293,6 +350,7 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* Products Section */}
       <div className="products-container">
         {products.map((product, i) => (
           <ProductCard key={product.id} product={product} delay={i * 100} />

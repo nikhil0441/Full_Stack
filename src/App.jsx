@@ -100,7 +100,7 @@ function App() {
           <Route path="/orders" element={<OrderTracking />} />
           <Route path="/admin/add-product" element={<ProductForm />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
-
+          <Route path="/products/:category" element={<VProducts />} />
           <Route path="/support" element={<SupportChat />} />
 
           {/* Product Details */}
