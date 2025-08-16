@@ -5,6 +5,8 @@
   background-color: #f5f5f7;
   color: #1d1d1f;
   padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .store-header h1 {
@@ -18,98 +20,159 @@
   color: #0071e3;
 }
 
-.limited-offer h2 {
+/* Section Titles */
+.limited-offer h2,
+.accessories-section h2,
+.learning-resources h2,
+.essentials h2 {
   text-align: center;
   font-size: 1.5rem;
   margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: #111;
 }
 
-.product-cards {
+/* Horizontal Scroll Container */
+.horizontal-scroll {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
   gap: 1.5rem;
+  padding-bottom: 1rem;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
 }
 
-.card {
-  background-color: #ffffff;
+.horizontal-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Cards */
+.card,
+.accessory-card,
+.learning-card {
+  background-color: #fff;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   padding: 1rem;
-  width: 220px;
   text-align: center;
+  flex: 0 0 calc((100% - 3rem) / 3); /* 3 cards visible with 1.5rem gaps */
+  max-width: calc((100% - 3rem) / 3);
+  scroll-snap-align: start;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
 }
 
-.card:hover {
+.card:hover,
+.accessory-card:hover,
+.learning-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
-.card img {
+.card img,
+.accessory-card img,
+.learning-card img {
   width: 100%;
   height: auto;
   margin-bottom: 0.75rem;
   border-radius: 8px;
+  object-fit: cover;
 }
 
-.card h3 {
+.card h3,
+.accessory-card h3,
+.learning-card h3 {
   font-size: 1.1rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
+  color: #222;
 }
 
-.card p {
+.card p,
+.accessory-card p,
+.learning-card p {
   font-size: 0.95rem;
   color: #4a4a4a;
   margin: 0.25rem 0;
+  line-height: 1.4;
 }
 
-.card .price {
+.price,
+.card .price,
+.accessory-card .price {
   color: #0071e3;
   font-weight: 500;
+  font-size: 1.1rem;
 }
 
+/* Essentials Section */
 .essentials {
   margin-top: 3rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  background: #f0f5ff;
+  border-radius: 16px;
+  padding: 2rem 1rem;
+  box-shadow: 0 6px 20px rgba(0, 113, 227, 0.12);
 }
 
 .essentials h2 {
-  font-size: 1.4rem;
-  text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  color: #0071e3;
 }
 
 .essentials ul {
   list-style: none;
   padding: 0;
-  max-width: 600px;
-  margin: 0 auto;
 }
 
 .essentials li {
   font-size: 1rem;
   margin: 0.75rem 0;
   text-align: left;
+  padding-left: 1.5rem;
+  position: relative;
+  color: #333;
+  font-weight: 500;
+}
+
+.essentials li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #0071e3;
+  font-weight: 700;
 }
 
 /* Responsive */
-@media screen and (max-width: 768px) {
-  .card {
-    width: 100%;
-    max-width: 320px;
+@media screen and (max-width: 1024px) {
+  .card,
+  .accessory-card,
+  .learning-card {
+    flex: 0 0 45%;
+    max-width: 45%;
   }
+}
 
-  .essentials ul {
-    padding: 0 1rem;
+@media screen and (max-width: 600px) {
+  .card,
+  .accessory-card,
+  .learning-card {
+    flex: 0 0 90%;
+    max-width: 90%;
   }
 
   .store-header h1 {
-    font-size: 1.6rem;
+    font-size: 1.8rem;
   }
 
   .limited-offer h2,
+  .accessories-section h2,
+  .learning-resources h2,
   .essentials h2 {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
   }
 }

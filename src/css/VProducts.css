@@ -1,16 +1,11 @@
 /* ====== Filters / Search ====== */
-.myfilters {
+.myfilters, .search-section {
   display: flex;
-  justify-content: center;
-  padding: 20px 10px;
   gap: 12px;
   flex-wrap: wrap;
-}
-
-.search-section {
-  display: flex;
-  gap: 8px;
   align-items: center;
+  justify-content: center;
+  padding: 20px 10px;
 }
 
 .search-section input {
@@ -19,6 +14,8 @@
   border: 1px solid #ccc;
   min-width: 250px;
   font-size: 0.9rem;
+  width: 100%;
+  max-width: 300px;
 }
 
 .search-section button {
@@ -30,6 +27,7 @@
   cursor: pointer;
   font-weight: 600;
   font-size: 0.9rem;
+  transition: background 0.2s ease;
 }
 
 .search-section button:hover {
@@ -37,67 +35,74 @@
 }
 
 /* ====== Messaging / Empty State ====== */
-.message {
+.message, .no-products {
   text-align: center;
   margin: 10px 0;
   font-weight: 500;
 }
 
 .no-products {
-  text-align: center;
   margin: 30px 0;
   font-size: 1rem;
 }
 
-/* ====== Product List (horizontal) ====== */
-.products-container-grid {
+/* ====== Layout Containers ====== */
+.vproducts-container {
   display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  padding: 20px;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
+  gap: 2rem;
+  padding: 1rem;
+  flex-wrap: nowrap;
 }
 
-.products-container-grid::-webkit-scrollbar {
-  height: 10px;
+.left-filters {
+  flex: 1;
+  max-width: 300px;
+  position: sticky;
+  top: 1rem;
+  height: fit-content;
+  background: #f7f7f7;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
 }
 
-.products-container-grid::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 5px;
+.right-products {
+  flex: 3;
+}
+
+/* ====== Product List ====== */
+.products-container-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 20px 0;
 }
 
 /* ====== Product Card ====== */
-/* Card & layout helpers */
-/* Card layout */
 .product-detail-card {
   display: flex;
-  gap: 20px;
-  background: #fff;
+  gap: 1rem;
+  background: #a4a1a1;
   border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  min-height: 350px; /* reduced */
   align-items: stretch;
-  min-height: 500px; /* ✅ Card ki height badhayi */
 }
 
-/* Image section ko zyada space do */
 .product-images {
-  flex: 2 1 65%; /* ✅ Pehle 60% tha, ab 65% width le raha hai */
-  min-width: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-/* Main image ka box bada */
 .main-image-wrapper {
-  position: relative;
   width: 100%;
-  height: 450px; /* ✅ Height badhayi */
-  overflow: hidden;
+  height: 150px; /* reduced */
   border-radius: 10px;
+  overflow: hidden;
   background: #f5f5f7;
 }
 
@@ -106,77 +111,48 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 8px;
 }
 
-/* Make the image cover the full box */
-.main-product-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+/* No thumbnails since only one image shown */
 
-
-/* Thumbnails */
-.thumbnail-row {
-  display: flex;
-  gap: 8px;
-  margin-top: 6px;
-  overflow-x: auto;
-}
-
-.thumbnail {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 6px;
-  cursor: pointer;
-  border: 2px solid transparent;
-  transition: border 0.2s ease;
-}
-
-.thumbnail.active,
-.thumbnail:hover {
-  border: 2px solid #2563eb;
-}
-
-/* ====== Info Section ====== */
+/* ====== Product Info ====== */
 .product-info {
-  flex: 2 1 350px;
+  flex: 2;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.3rem;
+  max-height: 320px;
+  overflow: hidden;
 }
 
 .product-info h3 {
-  margin: 0;
-  font-size: 2.4rem;
-  font-size: large;
+  margin: 0 0 6px 0;
+  font-size: 1.3rem;
   font-weight: 600;
   color: #542020;
 }
 
 .price {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #2ecc71;
-  margin: 4px 0;
+  margin: 2px 0 6px 0;
 }
 
-/* Variant selectors row */
 .variant-row {
   display: flex;
-  gap: 12px;
+  gap: 1rem;
   flex-wrap: wrap;
-  margin: 6px 0;
+  margin-bottom: 0.8rem;
 }
 
 .variant-group label {
   display: flex;
   flex-direction: column;
-  font-size: 0.85rem;
+  font-weight: 600;
+  font-size: 0.9rem;
   gap: 4px;
-  font-weight: 500;
 }
 
 .variant-group select {
@@ -185,15 +161,17 @@
   border: 1px solid #ccc;
   background: #fff;
   cursor: pointer;
+  margin-left: 0.3rem;
 }
 
-/* Specs list */
 .spec-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  font-size: 0.9rem;
-  margin: 6px 0;
+  gap: 10px;
+  font-size: 0.85rem;
+  margin: 4px 0;
+  max-height: 80px;
+  overflow: hidden;
 }
 
 .spec-list p {
@@ -201,51 +179,56 @@
   flex: 1 1 45%;
 }
 
-/* Description */
 .description {
-  font-size: 0.9rem;
-  margin: 8px 0;
-  flex-grow: 1;
-  line-height: 1.3;
-  color: #444;
+  font-size: 0.85rem;
+  margin: 4px 0;
+  color: #555;
+  line-height: 1.2;
+  max-height: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Buttons */
 .buttons {
+  margin-top: auto;
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
 }
 
-.view-button,
-button.view-button {
-  padding: 10px 20px;
-  background: #2563eb;
+.view-button {
+  padding: 0.5rem 1.25rem;
+  background-color: #0071e3;
   color: white;
-  border: none;
   border-radius: 6px;
-  cursor: pointer;
-  text-decoration: none;
   font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
   transition: background 0.2s ease, transform 0.1s ease;
 }
 
-.view-button:hover,
-button.view-button:hover {
-  background: #1d4ed8;
+.view-button:hover {
+  background-color: #005bb5;
   transform: translateY(-1px);
 }
 
 /* ====== Responsive ====== */
 @media (max-width: 900px) {
+  .vproducts-container {
+    flex-direction: column;
+  }
+
+  .left-filters {
+    max-width: 100%;
+    position: static;
+    margin-bottom: 1rem;
+  }
+
   .product-detail-card {
     flex-direction: column;
     min-height: auto;
     width: 100%;
-  }
-
-  .products-container-grid {
-    padding: 12px;
   }
 
   .variant-row {
@@ -254,5 +237,6 @@ button.view-button:hover {
 
   .main-image-wrapper {
     aspect-ratio: 16 / 9;
+    height: auto;
   }
 }

@@ -15,6 +15,9 @@ import img10 from "../assets/iphone10.jpg";
 import promoVideo from "../assets/xlarge_2x.mp4";
 import imgFeature1 from "../assets/images2.jpeg";
 import imgFeature2 from "../assets/react1.jpeg"; 
+import img11 from "../assets/new5.jpg";
+import img12 from "../assets/new6.jpg";
+import img13 from "../assets/new7.jpg";
 
 import "../css/HomePage.css";
 import API from "./api";
@@ -257,88 +260,95 @@ export default function HomePage() {
       <div className="featured-products-section" data-aos="fade-up">
         <h2 className="featured-products-title">Get to know iPhone.</h2>
         <div className="feature-grid">
-          {[img6, img7, img8, img9, img10].map((img, index) => (
-            <div
-              className={`feature-card ${
-                flippedIndex === index ? "flipped" : ""
-              }`}
-              key={index}
-              onClick={() =>
-                setFlippedIndex(flippedIndex === index ? null : index)
-              }
-            >
-              <div className="card-inner">
-                {/* Front */}
-                <div className="card-front">
-                  <img
-                    src={img}
-                    alt={`Feature ${index + 1}`}
-                    className="card-image"
-                  />
-                  <div className="overlay-text">
-                    <h2>
-                      {
-                        [
-                          "Apple Intelligence",
-                          "Cutting-Edge Cameras",
-                          "Chip and Battery Life",
-                          "Innovation",
-                          "Privacy",
-                        ][index]
-                      }
-                    </h2>
-                    <h3>
-                      {
-                        [
-                          "AI-opening possibilities.1",
-                          "Picture your best photos and videos.",
-                          "Fast that lasts.",
-                          "Beautiful and durable, by design",
-                          "Your data. Just where you want it.",
-                        ][index]
-                      }
-                    </h3>
+          {[img6, img7, img8, img9, img10, img11, img12, img13].map(
+            (img, index) => (
+              <div
+                className={`feature-card ${
+                  flippedIndex === index ? "flipped" : ""
+                }`}
+                key={index}
+                onClick={() =>
+                  setFlippedIndex(flippedIndex === index ? null : index)
+                }
+              >
+                <div className="card-inner">
+                  {/* Front */}
+                  <div className="card-front">
+                    <img
+                      src={img}
+                      alt={`Feature ${index + 1}`}
+                      className="card-image"
+                    />
+                    <div className="overlay-text">
+                      <h2>
+                        {
+                          [
+                            "Apple Intelligence",
+                            "Cutting-Edge Cameras",
+                            "Chip and Battery Life",
+                            "Innovation",
+                            "Privacy",
+                            "iOS 18 Features",
+                            "MagSafe & Accessories",
+                            "Eco-Friendly Materials",
+                          ][index]
+                        }
+                      </h2>
+                      <h3>
+                        {
+                          [
+                            "AI-opening possibilities.1",
+                            "Picture your best photos and videos.",
+                            "Fast that lasts.",
+                            "Beautiful and durable, by design",
+                            "Your data. Just where you want it.",
+                            "Smarter, smoother, more personal.",
+                            "Snap-on magic. Seamless convenience.",
+                            "Designed with the planet in mind.",
+                          ][index]
+                        }
+                      </h3>
+                    </div>
                   </div>
-                </div>
 
-                {/* Back */}
-                <div className="card-back">
-                  <div className="back-text">
-                    <h3>
-                      {
-                        [
-                          "Apple Intelligence",
-                          "Cutting-Edge Cameras",
-                          "Chip and Battery Life",
-                          "Innovation",
-                          "Privacy",
-                        ][index]
-                      }
-                    </h3>
-                    <p>
-                      {
-                        [
-                          "Apple Intelligence brings AI directly to your device for smart features and privacy.",
-                          "Shoot incredible photos and videos with pro-grade camera systems.",
-                          "Experience unbeatable speed and battery life with Apple's latest chip.",
-                          "Sleek, powerful, and sustainable designs lead the way.",
-                          "We believe privacy is a fundamental human right.",
-                        ][index]
-                      }
-                    </p>
+                  {/* Back */}
+                  <div className="card-back">
+                    <div className="back-text">
+                      <h3>
+                        {
+                          [
+                            "Apple Intelligence",
+                            "Cutting-Edge Cameras",
+                            "Chip and Battery Life",
+                            "Innovation",
+                            "Privacy",
+                            "iOS 18 Features",
+                            "MagSafe & Accessories",
+                            "Eco-Friendly Materials",
+                          ][index]
+                        }
+                      </h3>
+                      <p>
+                        {
+                          [
+                            "Apple Intelligence brings AI directly to your device for smart features and privacy.",
+                            "Shoot incredible photos and videos with pro-grade camera systems.",
+                            "Experience unbeatable speed and battery life with Apple's latest chip.",
+                            "Sleek, powerful, and sustainable designs lead the way.",
+                            "We believe privacy is a fundamental human right.",
+                            "Explore smarter widgets, enhanced customization, and AI-driven suggestions in iOS 18.",
+                            "MagSafe enables a world of accessories that attach easily and charge wirelessly.",
+                            "Every iPhone is made with more recycled materials to reduce its carbon footprint.",
+                          ][index]
+                        }
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            )
+          )}
         </div>
-      </div>
-
-      {/* Products Section */}
-      <div className="products-container">
-        {products.map((product, i) => (
-          <ProductCard key={product.id} product={product} delay={i * 100} />
-        ))}
       </div>
     </div>
   );

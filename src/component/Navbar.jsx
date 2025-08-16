@@ -29,7 +29,6 @@ function Navbar({ username, cartCount, handleLogout }) {
     "iphone",
     "watch",
     "airpods",
-    "tv-home",
     "entertainment",
     "accessories",
     "support",

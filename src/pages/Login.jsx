@@ -1,28 +1,33 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import API from "./api";
-import "../css/Auth.css"; // Make sure updated CSS is imported
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import API from "./api"; // Make sure this is your Axios instance
+import "../css/Auth.css";
+import { toast } from "react-toastify";
 
 function Login({ setCartCount, setUsername }) {
   const [form, setForm] = useState({ username: "", password: "" });
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
+  // AOS animation init and refresh
   useEffect(() => {
-    // Initialize AOS animations with smooth config
     AOS.init({
       duration: 900,
       easing: "ease-out-cubic",
       once: true,
       delay: 100,
     });
+    AOS.refresh();
+  }, [location.pathname]);
 
-    // Redirect if already logged in
-    if (localStorage.getItem("token")) navigate("/");
+  // Redirect if already logged in
+  useEffect(() => {
+    if (localStorage.getItem("token")) {
+      navigate("/");
+    }
   }, [navigate]);
 
   const handleChange = (e) => {
@@ -45,7 +50,10 @@ function Login({ setCartCount, setUsername }) {
     try {
       setLoading(true);
 
-      const res = await API.post("/auth/login", form);
+      const res = await API.post("/auth/login", form, {
+        withCredentials: true, // If backend uses cookies/auth
+      });
+
       const { role, username: resUsername, token } = res.data;
 
       localStorage.setItem("token", token);
@@ -82,71 +90,57 @@ function Login({ setCartCount, setUsername }) {
   };
 
   return (
-    <>
-      <div className="login-page">
-        <div className="login-split-container" data-aos="fade-up">
-          <div className="login-left">
-            <h1>Welcome to website</h1>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua.
-            </p>
-          </div>
+    <div className="login-page">
+      <div className="login-split-container" data-aos="fade-up">
+        <div className="login-left">
+          <h1>Welcome to website</h1>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </p>
+        </div>
 
-          <div className="login-right">
-            <div className="login-container">
-              <h2>Login</h2>
-              <form onSubmit={handleSubmit} aria-label="Login form">
-                <input
-                  name="username"
-                  value={form.username}
-                  onChange={handleChange}
-                  placeholder="Username"
-                  aria-label="Username"
-                  className="input"
-                  disabled={loading}
-                  autoComplete="username"
-                  required
-                />
-                <input
-                  name="password"
-                  value={form.password}
-                  onChange={handleChange}
-                  placeholder="Password"
-                  type="password"
-                  aria-label="Password"
-                  className="input"
-                  disabled={loading}
-                  autoComplete="current-password"
-                  required
-                />
-                <button type="submit" className="btn" disabled={loading}>
-                  {loading ? "Logging in..." : "Login"}
-                </button>
-              </form>
-              <Link className="nav-link" to="/register">
-                Register
-              </Link>
-              <Link to="/forgot" className="link">
-                Forgot Password?
-              </Link>
-            </div>
+        <div className="login-right">
+          <div className="login-container">
+            <h2>Login</h2>
+            <form onSubmit={handleSubmit} aria-label="Login form">
+              <input
+                name="username"
+                value={form.username}
+                onChange={handleChange}
+                placeholder="Username"
+                aria-label="Username"
+                className="input"
+                disabled={loading}
+                autoComplete="username"
+                required
+              />
+              <input
+                name="password"
+                value={form.password}
+                onChange={handleChange}
+                placeholder="Password"
+                type="password"
+                aria-label="Password"
+                className="input"
+                disabled={loading}
+                autoComplete="current-password"
+                required
+              />
+              <button type="submit" className="btn" disabled={loading}>
+                {loading ? "Logging in..." : "Login"}
+              </button>
+            </form>
+            <Link className="nav-link" to="/register">
+              Register
+            </Link>
+            <Link to="/forgot" className="link">
+              Forgot Password?
+            </Link>
           </div>
         </div>
       </div>
-
-      {/* ToastContainer for showing toasts globally */}
-      <ToastContainer
-        autoClose={3000}
-        draggable
-        pauseOnHover
-        toastStyle={{
-          fontFamily: "'Poppins', sans-serif",
-          fontWeight: "600",
-          borderRadius: "8px",
-        }}
-      />
-    </>
+    </div>
   );
 }
 

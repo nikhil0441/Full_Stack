@@ -67,14 +67,17 @@ function App() {
 
       {/* Toast Notifications */}
       <ToastContainer
-        position="top-right"
         autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop
+        pauseOnHover={false}
         closeOnClick
-        pauseOnHover
         draggable
-        theme="light"
+        hideProgressBar={false}
+        newestOnTop={true}
+        toastStyle={{
+          fontFamily: "'Poppins', sans-serif",
+          fontWeight: "600",
+          borderRadius: "8px",
+        }}
       />
 
       {/* Main Content */}
