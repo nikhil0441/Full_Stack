@@ -126,11 +126,13 @@ function Navbar({ username, cartCount, handleLogout }) {
 
       {/* Promo Banner */}
       <div className="promo-banner">
-        Get up to 6 months of No Cost EMI<sup>§</sup> plus up to ₹10000.00
-        instant cashback<sup>‡</sup> on selected products with eligible cards.{" "}
-        <Link to="/shop" className="promo-link">
-          Shop &gt;
-        </Link>
+        <div className="marquee">
+          Get up to 6 months of No Cost EMI<sup>§</sup> plus up to ₹10000.00
+          instant cashback<sup>‡</sup> on selected products with eligible cards.{" "}
+          <Link to="/shop" className="promo-link">
+            Shop &gt;
+          </Link>
+        </div>
       </div>
     </>
   );

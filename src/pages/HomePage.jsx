@@ -14,7 +14,7 @@ import img9 from "../assets/iphone9.jpg";
 import img10 from "../assets/iphone10.jpg";
 import promoVideo from "../assets/xlarge_2x.mp4";
 import imgFeature1 from "../assets/images2.jpeg";
-import imgFeature2 from "../assets/react1.jpg"; 
+import imgFeature2 from "../assets/react1.jpeg"; 
 
 import "../css/HomePage.css";
 import API from "./api";
@@ -188,11 +188,13 @@ export default function HomePage() {
       </Carousel>
 
       {/* Offer Banner */}
-      <div className="offer-banner" data-aos="fade-right">
-        <h6 className="offer-text">
-          Get iPhone 16 from just ₹6325.00/mo. for up to 12 mo.‡ with No Cost
-          EMI and instant cashback. <a href="">Buy</a>
-        </h6>
+      <div className="offer-banner">
+        <div className="marquee">
+          <h6 className="offer-text">
+            Get iPhone 16 from just ₹6325.00/mo. for up to 12 mo. with No Cost
+            EMI and instant cashback. <a href="">Buy</a>
+          </h6>
+        </div>
       </div>
 
       {/* Video Section */}
@@ -209,9 +211,6 @@ export default function HomePage() {
           Your browser does not support the video tag.
         </video>
       </div>
-
-
-
 
       {/* offers */}
       <div className="apple-features-section">
@@ -251,21 +250,6 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-
-          {/* Feature 3 */}
-          {/* <div className="feature-card" data-aos="fade-up" data-aos-delay="300">
-            <div className="feature-media">
-              <div className="feature-icons">
-                <img src={iconMusic} alt="Music" />
-                <img src={iconTV} alt="TV" />
-                <img src={iconArcade} alt="Arcade" />
-                <img src={iconiCloud} alt="iCloud" />
-              </div>
-            </div>
-            <div className="feature-text">
-              <h3>Four Apple services. One easy subscription.</h3>
-            </div>
-          </div> */}
         </div>
       </div>
 

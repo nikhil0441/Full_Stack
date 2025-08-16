@@ -146,3 +146,30 @@
     display: block;
   }
 }
+.promo-banner {
+  width: 100%;
+  overflow: hidden;
+  background-color: #fff4e6; /* optional */
+  padding: 10px 0;
+}
+
+.promo-banner .marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: bounceMarquee 10s linear infinite alternate;
+}
+
+@keyframes bounceMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(calc(100% - 100vw)); /* adjust to container width */
+  }
+}
+
+.promo-link {
+  color: #007aff;
+  text-decoration: underline;
+  margin-left: 5px;
+}

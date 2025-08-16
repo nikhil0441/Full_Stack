@@ -19,8 +19,7 @@ import AdminOrders from "./pages/AdminOrders";
 import HomePage from "./pages/HomePage";
 import ProductDetails from "./pages/ProductDetails";
 import SupportChat from "./pages/SupportChat";
-
-// Components
+import Store from "./pages/store";
 import Navbar from "./component/NavBar";
 import Footer from "./component/Footer";
 import AdminDashboard from "./pages/Dashboard";
@@ -101,6 +100,7 @@ function App() {
           <Route path="/admin/add-product" element={<ProductForm />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/products/:category" element={<VProducts />} />
+          <Route path="/products/store" element={<Store />} />
           <Route path="/support" element={<SupportChat />} />
 
           {/* Product Details */}

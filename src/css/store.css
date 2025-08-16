@@ -1,0 +1,115 @@
+/* store.css */
+
+.store {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f5f5f7;
+  color: #1d1d1f;
+  padding: 2rem;
+}
+
+.store-header h1 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+.store-header .green {
+  color: #0071e3;
+}
+
+.limited-offer h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.product-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+  width: 220px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #4a4a4a;
+  margin: 0.25rem 0;
+}
+
+.card .price {
+  color: #0071e3;
+  font-weight: 500;
+}
+
+.essentials {
+  margin-top: 3rem;
+}
+
+.essentials h2 {
+  font-size: 1.4rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.essentials ul {
+  list-style: none;
+  padding: 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.essentials li {
+  font-size: 1rem;
+  margin: 0.75rem 0;
+  text-align: left;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .essentials ul {
+    padding: 0 1rem;
+  }
+
+  .store-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .limited-offer h2,
+  .essentials h2 {
+    font-size: 1.3rem;
+  }
+}

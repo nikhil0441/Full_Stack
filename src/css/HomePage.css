@@ -374,3 +374,29 @@
   font-size: 0.95rem;
   color: #555;
 }
+.offer-banner {
+  width: 100%;
+  overflow: hidden;
+  background-color: #fffae6; /* optional */
+  padding: 10px 0;
+}
+
+.marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 15s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.offer-text a {
+  color: #007aff;
+  text-decoration: underline;
+}
