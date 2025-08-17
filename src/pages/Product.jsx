@@ -1009,25 +1009,6 @@ function ProductForm() {
               <div className="sub-label">Category</div>
               <input name="category" value={form.category} disabled />
             </div>
-            <div className="small-group">
-              <div className="sub-label">Target</div>
-              <div className="toggle-buttons">
-                <div
-                  className={`toggle ${form.target === "Men" ? "active" : ""}`}
-                  onClick={() => setForm((p) => ({ ...p, target: "Men" }))}
-                >
-                  Men
-                </div>
-                <div
-                  className={`toggle ${
-                    form.target === "Woman" ? "active" : ""
-                  }`}
-                  onClick={() => setForm((p) => ({ ...p, target: "Woman" }))}
-                >
-                  Woman
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

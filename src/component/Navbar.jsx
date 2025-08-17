@@ -4,7 +4,15 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect, useState } from "react";
 import { FaApple, FaUser } from "react-icons/fa";
-import { FiLogIn, FiLogOut, FiShoppingCart, FiMenu, FiX } from "react-icons/fi";
+import {
+  FiLogIn,
+  FiLogOut,
+  FiShoppingCart,
+  FiMenu,
+  FiX,
+  FiPlusSquare,
+  FiGrid,
+} from "react-icons/fi"; // Added FiPlusSquare & FiGrid
 import "../css/Navbar.css";
 
 function Navbar({ username, cartCount, handleLogout }) {
@@ -29,7 +37,6 @@ function Navbar({ username, cartCount, handleLogout }) {
     "iphone",
     "watch",
     "airpods",
-    "entertainment",
     "accessories",
     "support",
   ];
@@ -58,7 +65,7 @@ function Navbar({ username, cartCount, handleLogout }) {
             {categories.map((item) => (
               <li key={item}>
                 <Link
-                  to={`/products/${item}`} // Navigate to product page
+                  to={item === "support" ? "/support" : `/products/${item}`}
                   onClick={handleNavLinkClick}
                 >
                   {item
@@ -67,23 +74,67 @@ function Navbar({ username, cartCount, handleLogout }) {
                 </Link>
               </li>
             ))}
+
+            {/* Entertainment Page Link */}
+            <li>
+              <Link to="/enteniment" onClick={handleNavLinkClick}>
+                Enteniment
+              </Link>
+            </li>
           </ul>
 
           {/* Right Side Icons */}
           <div className="nav-right">
+            {/* Show Cart only for USER */}
             {role === "ROLE_USER" && (
-              <Link
-                to="/cart"
-                title="Cart"
-                onClick={handleNavLinkClick}
-                className="icon-link"
-              >
-                <FiShoppingCart size={18} />
-                {cartCount > 0 && (
-                  <span className="cart-badge">{cartCount}</span>
-                )}
-              </Link>
+              <>
+                <Link
+                  to="/cart"
+                  title="Cart"
+                  onClick={handleNavLinkClick}
+                  className="icon-link"
+                >
+                  <FiShoppingCart size={18} />
+                  {cartCount > 0 && (
+                    <span className="cart-badge">{cartCount}</span>
+                  )}
+                </Link>
+
+                {/* Dashboard for USER also */}
+                <Link
+                  to="/dashboard"
+                  title="Dashboard"
+                  onClick={handleNavLinkClick}
+                  className="icon-link"
+                >
+                  <FiGrid size={18} />
+                </Link>
+              </>
             )}
+
+            {/* Show Admin Icons */}
+            {role === "ROLE_ADMIN" && (
+              <>
+                <Link
+                  to="/Product"
+                  title="Add Product"
+                  onClick={handleNavLinkClick}
+                  className="icon-link"
+                >
+                  <FiPlusSquare size={18} />
+                </Link>
+                <Link
+                  to="/dashboard"
+                  title="Dashboard"
+                  onClick={handleNavLinkClick}
+                  className="icon-link"
+                >
+                  <FiGrid size={18} />
+                </Link>
+              </>
+            )}
+
+            {/* User Profile / Logout / Login */}
             {username ? (
               <>
                 <Link to="/profile" title={username} className="icon-link">
@@ -115,7 +166,7 @@ function Navbar({ username, cartCount, handleLogout }) {
           {/* Hamburger Button for Mobile */}
           <button
             className="hamburger-btn"
-            onClick={() => setMenuOpen((o) => !o)}
+            onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
           >
             {menuOpen ? <FiX size={26} /> : <FiMenu size={26} />}

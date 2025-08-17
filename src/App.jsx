@@ -23,6 +23,7 @@ import Store from "./pages/store";
 import Navbar from "./component/NavBar";
 import Footer from "./component/Footer";
 import AdminDashboard from "./pages/Dashboard";
+import Enteniment from "./pages/Enteniment";
 
 // Styles
 import "./css/App.css";
@@ -105,7 +106,7 @@ function App() {
           <Route path="/products/:category" element={<VProducts />} />
           <Route path="/products/store" element={<Store />} />
           <Route path="/support" element={<SupportChat />} />
-
+          <Route path="/enteniment" element={<Enteniment />} />
           {/* Product Details */}
           <Route
             path="/product/:id"

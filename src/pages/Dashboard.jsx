@@ -22,6 +22,21 @@ import {
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+// 📊 Recharts
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+} from "recharts";
+
 function Dashboard() {
   const [msg, setMsg] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -80,7 +95,6 @@ function Dashboard() {
           setStats(res.data);
         } catch (err) {
           console.error("Failed to fetch stats:", err);
-          // Optionally show toast error
           toast.error("Failed to load dashboard statistics.");
         }
       }
@@ -98,6 +112,14 @@ function Dashboard() {
   const toggleSidebar = () => {
     setSidebarOpen(!sidebarOpen);
   };
+
+  // 📊 Chart data
+  const chartData = [
+    { name: "Users", value: stats.totalUsers },
+    { name: "Products", value: stats.totalProducts },
+    { name: "Orders", value: stats.totalOrders },
+    { name: "Profit", value: stats.totalProfit },
+  ];
 
   return (
     <>
@@ -321,6 +343,64 @@ function Dashboard() {
             {activeSection === "" && <p className="dashboard-msg">{msg}</p>}
           </div>
 
+          {/* 📊 Charts for Admin */}
+          {role === "ROLE_ADMIN" && activeSection === "" && (
+            <div className="charts-wrapper" data-aos="zoom-in">
+              <h3 className="charts-title">Dashboard Overview</h3>
+              <div className="charts-container">
+                {/* Bar Chart */}
+                <div className="chart-box">
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart
+                      data={chartData}
+                      margin={{ top: 20, right: 30, left: 0, bottom: 5 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="name" />
+                      <YAxis />
+                      <Tooltip />
+                      <Legend />
+                      <Bar
+                        dataKey="value"
+                        fill="#007AFF"
+                        radius={[8, 8, 0, 0]}
+                      />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+
+                {/* Pie Chart */}
+                <div className="chart-box">
+                  <ResponsiveContainer width="100%" height={300}>
+                    <PieChart>
+                      <Pie
+                        data={chartData}
+                        dataKey="value"
+                        nameKey="name"
+                        outerRadius={120}
+                        fill="#8884d8"
+                        label
+                      >
+                        {chartData.map((entry, index) => (
+                          <Cell
+                            key={`cell-${index}`}
+                            fill={
+                              ["#007AFF", "#5856D6", "#FF3B30", "#34C759"][
+                                index % 4
+                              ]
+                            }
+                          />
+                        ))}
+                      </Pie>
+                      <Tooltip />
+                      <Legend />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Dynamic Content */}
           <div className="dashboard-section-content">
             {activeSection === "addProduct" && (
@@ -350,8 +430,6 @@ function Dashboard() {
                 <AllUsers />
               </div>
             )}
-
-            {/* Add other dynamic sections as needed */}
           </div>
         </div>
       </div>
