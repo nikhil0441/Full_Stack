@@ -37,7 +37,7 @@ const earbudsFeatures = [
 
 const DRAFT_KEY = "multi_product_draft_v1";
 
-// Modal Component for detailed product view
+// Modal Component for detailed product view (UPDATED)
 function ProductDetailsModal({ product, onClose }) {
   if (!product) return null;
 
@@ -62,56 +62,114 @@ function ProductDetailsModal({ product, onClose }) {
           <div>No image available</div>
         )}
         <p>{product.description}</p>
+
+        {/* --- MODIFIED SPEC LIST FOR MODAL --- */}
         <div className="spec-list">
-          <p title="Random Access Memory, affects multitasking speed">
-            <strong>RAM:</strong>{" "}
-            {product.ram
-              ? Array.isArray(product.ram)
-                ? product.ram.join(", ")
-                : product.ram
-              : "N/A"}
-          </p>
-          <p title="Storage capacity of the product">
-            <strong>Storage:</strong>{" "}
-            {product.storage
-              ? Array.isArray(product.storage)
-                ? product.storage.join(", ")
-                : product.storage
-              : "N/A"}
-          </p>
-          {product.gpu && (
-            <p>
-              <strong>GPU:</strong> {product.gpu}
-            </p>
+          {product.category === "Smartphone" && (
+            <>
+              <p>
+                <strong>RAM:</strong>{" "}
+                {Array.isArray(product.ram)
+                  ? product.ram.join(", ")
+                  : product.ram || "N/A"}
+              </p>
+              <p>
+                <strong>Storage:</strong>{" "}
+                {Array.isArray(product.storage)
+                  ? product.storage.join(", ")
+                  : product.storage || "N/A"}
+              </p>
+              <p>
+                <strong>Network:</strong>{" "}
+                {Array.isArray(product.network)
+                  ? product.network.join(", ")
+                  : product.network || "N/A"}
+              </p>
+              <p>
+                <strong>Display:</strong> {product.display || "N/A"}
+              </p>
+              <p>
+                <strong>Camera:</strong> {product.camera || "N/A"}
+              </p>
+              <p>
+                <strong>Battery:</strong> {product.battery || "N/A"}
+              </p>
+            </>
           )}
-          {product.strapSize && (
-            <p>
-              <strong>Strap Size:</strong> {product.strapSize}
-            </p>
+          {product.category === "Laptop" && (
+            <>
+              <p>
+                <strong>RAM:</strong>{" "}
+                {Array.isArray(product.ram)
+                  ? product.ram.join(", ")
+                  : product.ram || "N/A"}
+              </p>
+              <p>
+                <strong>Storage:</strong>{" "}
+                {Array.isArray(product.storage)
+                  ? product.storage.join(", ")
+                  : product.storage || "N/A"}
+              </p>
+              <p>
+                <strong>GPU:</strong> {product.gpu || "N/A"}
+              </p>
+              <p>
+                <strong>Display:</strong> {product.display || "N/A"}
+              </p>
+              <p>
+                <strong>Ports:</strong> {product.ports || "N/A"}
+              </p>
+              <p>
+                <strong>Battery:</strong> {product.battery || "N/A"}
+              </p>
+            </>
           )}
-          {product.waterResistance && (
-            <p>
-              <strong>Water Resistance:</strong> {product.waterResistance}
-            </p>
+          {product.category === "Smartwatch" && (
+            <>
+              <p>
+                <strong>Strap Size:</strong> {product.strapSize || "N/A"}
+              </p>
+              <p>
+                <strong>Water Resistance:</strong>{" "}
+                {product.waterResistance || "N/A"}
+              </p>
+              <p>
+                <strong>Battery Life:</strong> {product.batteryLife || "N/A"}
+              </p>
+              <p>
+                <strong>Color:</strong>{" "}
+                {Array.isArray(product.color)
+                  ? product.color.join(", ")
+                  : product.color || "N/A"}
+              </p>
+              {product.smartFeatures?.length > 0 && (
+                <p>
+                  <strong>Smart Features:</strong>{" "}
+                  {product.smartFeatures.join(", ")}
+                </p>
+              )}
+            </>
           )}
-          {product.screenSize && (
-            <p>
-              <strong>Screen Size:</strong> {product.screenSize}
-            </p>
+          {product.category === "Earbuds" && (
+            <>
+              <p>
+                <strong>Features:</strong>{" "}
+                {product.features?.length > 0
+                  ? product.features.join(", ")
+                  : "N/A"}
+              </p>
+              <p>
+                <strong>Battery Life:</strong>{" "}
+                {product.batteryLife || product.batteryEarbuds || "N/A"}
+              </p>
+              <p>
+                <strong>Wireless:</strong> {product.wireless ? "Yes" : "No"}
+              </p>
+            </>
           )}
-          {product.features && product.features.length > 0 && (
-            <p>
-              <strong>Features:</strong> {product.features.join(", ")}
-            </p>
-          )}
-          {product.smartFeatures && product.smartFeatures.length > 0 && (
-            <p>
-              <strong>Smart Features:</strong>{" "}
-              {product.smartFeatures.join(", ")}
-            </p>
-          )}
-          {/* Add more specs as needed */}
         </div>
+        {/* --- END OF MODIFIED SPEC LIST --- */}
+
         <p>
           <strong>Price:</strong> ₹{product.price}
         </p>
@@ -933,55 +991,70 @@ function ProductForm() {
 
                   <p className="price">₹{p.price}</p>
 
+                  {/* --- MODIFIED SPEC LIST FOR PRODUCT CARD --- */}
                   <div className="spec-list">
-                    <p title="Random Access Memory, affects multitasking speed">
-                      <strong>RAM:</strong>{" "}
-                      {p.ram
-                        ? Array.isArray(p.ram)
-                          ? p.ram.join(", ")
-                          : p.ram
-                        : "N/A"}
-                    </p>
-                    <p title="Storage capacity of the product">
-                      <strong>Storage:</strong>{" "}
-                      {p.storage
-                        ? Array.isArray(p.storage)
-                          ? p.storage.join(", ")
-                          : p.storage
-                        : "N/A"}
-                    </p>
-                    {p.gpu && (
-                      <p>
-                        <strong>GPU:</strong> {p.gpu}
-                      </p>
+                    {p.category === "Smartphone" && (
+                      <>
+                        <p>
+                          <strong>RAM:</strong>{" "}
+                          {Array.isArray(p.ram)
+                            ? p.ram.join(", ")
+                            : p.ram || "N/A"}
+                        </p>
+                        <p>
+                          <strong>Storage:</strong>{" "}
+                          {Array.isArray(p.storage)
+                            ? p.storage.join(", ")
+                            : p.storage || "N/A"}
+                        </p>
+                      </>
                     )}
-                    {p.strapSize && (
-                      <p>
-                        <strong>Strap Size:</strong> {p.strapSize}
-                      </p>
+                    {p.category === "Laptop" && (
+                      <>
+                        <p>
+                          <strong>RAM:</strong>{" "}
+                          {Array.isArray(p.ram)
+                            ? p.ram.join(", ")
+                            : p.ram || "N/A"}
+                        </p>
+                        <p>
+                          <strong>Storage:</strong>{" "}
+                          {Array.isArray(p.storage)
+                            ? p.storage.join(", ")
+                            : p.storage || "N/A"}
+                        </p>
+                        {p.gpu && (
+                          <p>
+                            <strong>GPU:</strong> {p.gpu}
+                          </p>
+                        )}
+                      </>
                     )}
-                    {p.waterResistance && (
-                      <p>
-                        <strong>Water Resistance:</strong> {p.waterResistance}
-                      </p>
+                    {p.category === "Smartwatch" && (
+                      <>
+                        <p>
+                          <strong>Strap Size:</strong> {p.strapSize || "N/A"}
+                        </p>
+                        <p>
+                          <strong>Battery Life:</strong>{" "}
+                          {p.batteryLife || "N/A"}
+                        </p>
+                      </>
                     )}
-                    {p.screenSize && (
-                      <p>
-                        <strong>Screen Size:</strong> {p.screenSize}
-                      </p>
-                    )}
-                    {p.features && p.features.length > 0 && (
-                      <p>
-                        <strong>Features:</strong> {p.features.join(", ")}
-                      </p>
-                    )}
-                    {p.smartFeatures && p.smartFeatures.length > 0 && (
-                      <p>
-                        <strong>Smart Features:</strong>{" "}
-                        {p.smartFeatures.join(", ")}
-                      </p>
+                    {p.category === "Earbuds" && (
+                      <>
+                        <p>
+                          <strong>Features:</strong>{" "}
+                          {p.features?.slice(0, 2).join(", ") || "N/A"}
+                        </p>
+                        <p>
+                          <strong>Battery Life:</strong>{" "}
+                          {p.batteryLife || p.batteryEarbuds || "N/A"}
+                        </p>
+                      </>
                     )}
                   </div>
+                  {/* --- END OF MODIFIED SPEC LIST --- */}
 
                   <p className="description">{p.description}</p>
 

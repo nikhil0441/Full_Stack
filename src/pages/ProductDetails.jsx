@@ -14,11 +14,7 @@ export default function ProductDetails({ setCartCount }) {
   const [myComment, setMyComment] = useState("");
   const [msg, setMsg] = useState("");
 
-  // ✅ Variant state
-  const [selectedRam, setSelectedRam] = useState("");
-  const [selectedStorage, setSelectedStorage] = useState("");
-  const [selectedColor, setSelectedColor] = useState("");
-
+  const [selectedVariants, setSelectedVariants] = useState({});
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -32,19 +28,30 @@ export default function ProductDetails({ setCartCount }) {
   const fetchProduct = async () => {
     try {
       const res = await API.get(`/user/products/${id}`);
-      setProduct(res.data);
+      const productData = {
+        ...res.data,
+        name: res.data.name || `${res.data.brand} ${res.data.model}`,
+      };
+      setProduct(productData);
 
-      if (res.data.imageUrls?.length > 0) {
-        setMainImg(res.data.imageUrls[0]);
+      if (productData.imageUrls?.length > 0) {
+        setMainImg(productData.imageUrls[0]);
       }
 
-      // ✅ Initialize variant selectors with first available option
-      if (res.data.ram?.length > 0) setSelectedRam(res.data.ram[0]);
-      if (res.data.storage?.length > 0) setSelectedStorage(res.data.storage[0]);
-      if (res.data.color?.length > 0) setSelectedColor(res.data.color[0]);
+      const initialVariants = {};
+      if (productData.ram?.length > 0) initialVariants.ram = productData.ram;
+      if (productData.storage?.length > 0)
+        initialVariants.storage = productData.storage;
+      if (productData.color?.length > 0)
+        initialVariants.color = productData.color;
+      setSelectedVariants(initialVariants);
     } catch (err) {
       console.error(err);
     }
+  };
+
+  const handleVariantChange = (variantName, value) => {
+    setSelectedVariants((prev) => ({ ...prev, [variantName]: value }));
   };
 
   const fetchRatings = async () => {
@@ -87,10 +94,8 @@ export default function ProductDetails({ setCartCount }) {
           productId: product.id,
           quantity: 1,
           username,
-          selectedRam,
-          selectedStorage,
-          selectedColor,
-          selectedImage: mainImg, // ✅ Send selected image
+          selectedImage: mainImg,
+          ...selectedVariants,
         },
       });
 
@@ -106,7 +111,6 @@ export default function ProductDetails({ setCartCount }) {
       setMsg("❌ Error adding to cart");
     }
   };
-
 
   const handleAddToCart = () => {
     const username = localStorage.getItem("username");
@@ -128,7 +132,6 @@ export default function ProductDetails({ setCartCount }) {
 
   return (
     <div className="product-details-container">
-      {/* LEFT SIDE - IMAGES */}
       <div className="product-details-left">
         <div className="main-image-wrapper">
           {mainImg ? (
@@ -152,93 +155,147 @@ export default function ProductDetails({ setCartCount }) {
         )}
       </div>
 
-      {/* RIGHT SIDE - DETAILS */}
       <div className="product-details-right">
+        {/* --- FIX: ADDED BRAND NAME DISPLAY --- */}
+        {product.brand && <h3 className="product-brand">{product.brand}</h3>}
+
         <h2>{product.name}</h2>
         <h4 className="text-success">₹ {product.price}</h4>
 
-        {/* VARIANT SELECTORS */}
         <div className="variant-selectors">
-          {product.ram?.length > 0 && (
-            <div className="variant-group">
-              <label>RAM:</label>
-              <select
-                value={selectedRam}
-                onChange={(e) => setSelectedRam(e.target.value)}
-              >
-                {product.ram.map((r) => (
-                  <option key={r} value={r}>
-                    {r}
-                  </option>
-                ))}
-              </select>
-            </div>
+          {(product.category === "Smartphone" ||
+            product.category === "Laptop") && (
+            <>
+              {product.ram?.length > 0 && (
+                <div className="variant-group">
+                  <label>RAM:</label>
+                  <select
+                    value={selectedVariants.ram || ""}
+                    onChange={(e) => handleVariantChange("ram", e.target.value)}
+                  >
+                    {product.ram.map((r) => (
+                      <option key={r} value={r}>
+                        {r}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+              {product.storage?.length > 0 && (
+                <div className="variant-group">
+                  <label>Storage:</label>
+                  <select
+                    value={selectedVariants.storage || ""}
+                    onChange={(e) =>
+                      handleVariantChange("storage", e.target.value)
+                    }
+                  >
+                    {product.storage.map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </>
           )}
-          {product.storage?.length > 0 && (
-            <div className="variant-group">
-              <label>Storage:</label>
-              <select
-                value={selectedStorage}
-                onChange={(e) => setSelectedStorage(e.target.value)}
-              >
-                {product.storage.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-          {product.color?.length > 0 && (
-            <div className="variant-group">
-              <label>Color:</label>
-              <select
-                value={selectedColor}
-                onChange={(e) => setSelectedColor(e.target.value)}
-              >
-                {product.color.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
+
+          {(product.category === "Smartphone" ||
+            product.category === "Smartwatch") &&
+            product.color?.length > 0 && (
+              <div className="variant-group">
+                <label>Color:</label>
+                <select
+                  value={selectedVariants.color || ""}
+                  onChange={(e) => handleVariantChange("color", e.target.value)}
+                >
+                  {product.color.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
         </div>
 
-        {/* SPECS */}
         <div className="spec-list">
-          <p>
-            <strong>Battery:</strong> {product.battery || "—"}
-          </p>
-          <p>
-            <strong>Display:</strong> {product.display || "—"}
-          </p>
-          <p>
-            <strong>Camera:</strong> {product.camera || "—"}
-          </p>
-          <p>
-            <strong>Network:</strong> {product.network?.join(", ") || "N/A"}
-          </p>
+          {product.category === "Smartphone" && (
+            <>
+              <p>
+                <strong>Display:</strong> {product.display || "N/A"}
+              </p>
+              <p>
+                <strong>Camera:</strong> {product.camera || "N/A"}
+              </p>
+              <p>
+                <strong>Battery:</strong> {product.battery || "N/A"}
+              </p>
+              <p>
+                <strong>Network:</strong> {product.network?.join(", ") || "N/A"}
+              </p>
+            </>
+          )}
+          {product.category === "Laptop" && (
+            <>
+              <p>
+                <strong>Display:</strong> {product.display || "N/A"}
+              </p>
+              <p>
+                <strong>GPU:</strong> {product.gpu || "N/A"}
+              </p>
+              <p>
+                <strong>Ports:</strong> {product.ports || "N/A"}
+              </p>
+              <p>
+                <strong>Battery:</strong> {product.battery || "N/A"}
+              </p>
+            </>
+          )}
+          {product.category === "Smartwatch" && (
+            <>
+              <p>
+                <strong>Strap Size:</strong> {product.strapSize || "N/A"}
+              </p>
+              <p>
+                <strong>Water Resistance:</strong>{" "}
+                {product.waterResistance || "N/A"}
+              </p>
+              <p>
+                <strong>Battery Life:</strong> {product.batteryLife || "N/A"}
+              </p>
+            </>
+          )}
+          {product.category === "Earbuds" && (
+            <>
+              <p>
+                <strong>Features:</strong>{" "}
+                {product.features?.join(", ") || "N/A"}
+              </p>
+              <p>
+                <strong>Battery Life:</strong> {product.batteryLife || "N/A"}
+              </p>
+              <p>
+                <strong>Wireless:</strong> {product.wireless ? "Yes" : "No"}
+              </p>
+            </>
+          )}
         </div>
 
-        {/* DESCRIPTION */}
         <p className="description">{product.description}</p>
 
-        {/* RATING */}
         <p>
           <strong>⭐ Average Rating:</strong> {averageRating}
           {averageRating !== "No ratings yet" ? " / 5" : ""}
         </p>
 
-        {/* ADD TO CART */}
         <button className="btn btn-warning" onClick={handleAddToCart}>
           <i className="fas fa-shopping-cart"></i> Add to Cart
         </button>
         {msg && <p className="mt-2">{msg}</p>}
       </div>
 
-      {/* RATINGS */}
       <div className="product-ratings">
         <h4>Customer Ratings:</h4>
         {ratings.length === 0 && <p>No ratings yet.</p>}
@@ -252,7 +309,7 @@ export default function ProductDetails({ setCartCount }) {
               starDimension="20px"
             />
             <p>{r.comment}</p>
-            <small>By User ID: {r.user.id}</small>
+            <small>By {r.user.username || `User ID: ${r.user.id}`}</small>
           </div>
         ))}
 

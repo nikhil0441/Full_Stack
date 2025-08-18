@@ -41,7 +41,12 @@ function VProducts() {
   const fetchProducts = async () => {
     try {
       const res = await API.get("/user/products");
-      setProducts(res.data);
+      // Use brand and model to create a name if it doesn't exist
+      const productsWithName = res.data.map((p) => ({
+        ...p,
+        name: p.name || `${p.brand} ${p.model}`,
+      }));
+      setProducts(productsWithName);
       setMsg("");
       AOS.refresh();
     } catch (err) {
@@ -52,7 +57,7 @@ function VProducts() {
 
   // Filter products client-side based on filters
   const filteredProducts = products.filter((p) => {
-    const matchesSearch = p.name
+    const matchesSearch = (p.name || "")
       .toLowerCase()
       .includes(searchTerm.toLowerCase());
 
@@ -94,14 +99,13 @@ function VProducts() {
             placeholder="Search products..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && fetchProducts()}
           />
-          <button onClick={fetchProducts}>Search</button>
           <button onClick={clearFilters}>Clear</button>
         </div>
 
         {/* Price Filter */}
         <div style={{ marginTop: "1rem" }}>
+          <h4>Price Range</h4>
           <label>
             Min Price:
             <input
@@ -128,13 +132,13 @@ function VProducts() {
 
         {/* Color Filter */}
         <div style={{ marginTop: "1rem" }}>
+          <h4>Color</h4>
           <label>
-            Color:
             <select
               value={filterColor}
               onChange={(e) => setFilterColor(e.target.value)}
             >
-              <option value="">All</option>
+              <option value="">All Colors</option>
               {/* Dynamically populate colors from products */}
               {[...new Set(products.flatMap((p) => p.color || []))].map(
                 (color) => (
@@ -178,7 +182,6 @@ function VProducts() {
                         <div className="placeholder">No Image</div>
                       )}
                     </div>
-                    {/* Thumbnails removed */}
                   </div>
 
                   <div className="product-info">
@@ -253,25 +256,65 @@ function VProducts() {
                       )}
                     </div>
 
+                    {/* --- UPDATED SPEC LIST FOR PRODUCT CARD --- */}
                     <div className="spec-list">
-                      <p>
-                        <strong>Battery:</strong> {p.battery || "—"}
-                      </p>
-                      <p>
-                        <strong>Display:</strong> {p.display || "—"}
-                      </p>
-                      <p>
-                        {/* <strong>Camera:</strong> {p.camera || "—"}]
-                        
-                        */}
-                      </p>
-                      {/* <p>
-                        <strong>Network:</strong>{" "}
-                        {p.network?.join(", ") || "N/A"}
-                      </p> */}
+                      {p.category === "Smartphone" && (
+                        <>
+                          <p>
+                            <strong>Display:</strong> {p.display || "N/A"}
+                          </p>
+                          <p>
+                            <strong>Camera:</strong> {p.camera || "N/A"}
+                          </p>
+                          <p>
+                            <strong>Battery:</strong> {p.battery || "N/A"}
+                          </p>
+                        </>
+                      )}
+                      {p.category === "Laptop" && (
+                        <>
+                          <p>
+                            <strong>Display:</strong> {p.display || "N/A"}
+                          </p>
+                          <p>
+                            <strong>GPU:</strong> {p.gpu || "N/A"}
+                          </p>
+                          <p>
+                            <strong>Battery:</strong> {p.battery || "N/A"}
+                          </p>
+                        </>
+                      )}
+                      {p.category === "Smartwatch" && (
+                        <>
+                          <p>
+                            <strong>Size:</strong> {p.strapSize || "N/A"}
+                          </p>
+                          <p>
+                            <strong>Battery:</strong> {p.batteryLife || "N/A"}
+                          </p>
+                          <p>
+                            <strong>Water Resistance:</strong>{" "}
+                            {p.waterResistance || "N/A"}
+                          </p>
+                        </>
+                      )}
+                      {p.category === "Earbuds" && (
+                        <>
+                          <p>
+                            <strong>Feature:</strong> {p.features?.[0] || "N/A"}
+                          </p>
+                          <p>
+                            <strong>Battery:</strong>{" "}
+                            {p.batteryLife || p.batteryEarbuds || "N/A"}
+                          </p>
+                          <p>
+                            <strong>Wireless:</strong>{" "}
+                            {p.wireless ? "Yes" : "No"}
+                          </p>
+                        </>
+                      )}
                     </div>
-
-                    {/* <p className="description">{p.description}</p> */}
+                    {/* --- END OF UPDATED SPEC LIST --- */}
 
                     <div className="buttons">
                       <Link to={`/product/${p.id}`} className="view-button">
