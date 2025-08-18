@@ -55,16 +55,20 @@ export default function AllUsers() {
             <th style={thStyle}>#</th>
             <th style={thStyle}>Name</th>
             <th style={thStyle}>Email</th>
-            <th style={thStyle}>Role</th>
+            <th style={thStyle}>Role(s)</th>
           </tr>
         </thead>
         <tbody>
           {users.map((u, idx) => (
             <tr key={u.id || idx}>
               <td style={tdStyle}>{idx + 1}</td>
-              <td style={tdStyle}>{u.name || u.username}</td>
-              <td style={tdStyle}>{u.email}</td>
-              <td style={tdStyle}>{u.role}</td>
+              <td style={tdStyle}>{u.username || u.name || "N/A"}</td>
+              <td style={tdStyle}>{u.email || "N/A"}</td>
+              <td style={tdStyle}>
+                {Array.isArray(u.roles)
+                  ? u.roles.map((r) => r.name || r).join(", ")
+                  : u.role || "N/A"}
+              </td>
             </tr>
           ))}
         </tbody>

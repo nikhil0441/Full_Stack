@@ -6,7 +6,7 @@ import "aos/dist/aos.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-// Options (unchanged)
+// Options (unchanged, TV removed)
 const ramOptions = ["4GB", "6GB", "8GB", "12GB", "16GB", "32GB"];
 const storageOptions = ["64GB", "128GB", "256GB", "512GB", "1TB", "2TB"];
 const colorOptions = [
@@ -26,8 +26,6 @@ const gpuOptions = [
   "RTX 4080",
   "RX 7600",
 ];
-const tvResolutionOptions = ["720p", "1080p", "4K", "8K"];
-const panelOptions = ["LED", "OLED", "QLED", "Mini-LED"];
 const strapSizes = ["Small", "Medium", "Large"];
 const waterResistances = ["IP67", "IP68", "None"];
 const earbudsFeatures = [
@@ -101,16 +99,6 @@ function ProductDetailsModal({ product, onClose }) {
               <strong>Screen Size:</strong> {product.screenSize}
             </p>
           )}
-          {product.resolution && (
-            <p>
-              <strong>Resolution:</strong> {product.resolution}
-            </p>
-          )}
-          {product.panelType && (
-            <p>
-              <strong>Panel Type:</strong> {product.panelType}
-            </p>
-          )}
           {product.features && product.features.length > 0 && (
             <p>
               <strong>Features:</strong> {product.features.join(", ")}
@@ -152,8 +140,6 @@ function ProductForm() {
     waterResistance: "",
     batteryLife: "",
     screenSize: "",
-    resolution: "",
-    panelType: "",
     smartFeatures: [],
     features: [],
     batteryEarbuds: "",
@@ -259,8 +245,6 @@ function ProductForm() {
       waterResistance: "",
       batteryLife: "",
       screenSize: "",
-      resolution: "",
-      panelType: "",
       smartFeatures: [],
       features: [],
       batteryEarbuds: "",
@@ -317,14 +301,6 @@ function ProductForm() {
           waterResistance: form.waterResistance,
           batteryLife: form.batteryLife,
           color: form.color,
-        };
-      case "TV":
-        return {
-          ...base,
-          screenSize: form.screenSize,
-          resolution: form.resolution,
-          panelType: form.panelType,
-          smartFeatures: form.smartFeatures,
         };
       case "Earbuds":
         return {
@@ -461,8 +437,6 @@ function ProductForm() {
       waterResistance: p.waterResistance || "",
       batteryLife: p.batteryLife || "",
       screenSize: p.screenSize || "",
-      resolution: p.resolution || "",
-      panelType: p.panelType || "",
       smartFeatures: Array.isArray(p.smartFeatures) ? p.smartFeatures : [],
       features: Array.isArray(p.features) ? p.features : [],
       batteryEarbuds: p.batteryLife || "",
@@ -509,7 +483,6 @@ function ProductForm() {
             <option value="Smartphone">Smartphone</option>
             <option value="Laptop">Laptop</option>
             <option value="Smartwatch">Smartwatch</option>
-            <option value="TV">TV</option>
             <option value="Earbuds">Earbuds</option>
           </select>
           <button className="btn discard" onClick={handleDiscard}>
@@ -524,47 +497,7 @@ function ProductForm() {
         </div>
       </div>
 
-      {/* Sorting & Filtering Controls */}
-      <div
-        className="filter-sort-controls"
-        style={{
-          margin: "20px 0",
-          display: "flex",
-          gap: "12px",
-          alignItems: "center",
-        }}
-      >
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-          <option value="">Sort By</option>
-          <option value="priceAsc">Price: Low to High</option>
-          <option value="priceDesc">Price: High to Low</option>
-        </select>
-        <select
-          value={filterCategory}
-          onChange={(e) => setFilterCategory(e.target.value)}
-        >
-          <option value="">All Categories</option>
-          <option value="Smartphone">Smartphone</option>
-          <option value="Laptop">Laptop</option>
-          <option value="Smartwatch">Smartwatch</option>
-          <option value="TV">TV</option>
-          <option value="Earbuds">Earbuds</option>
-        </select>
-        {(sortBy || filterCategory) && (
-          <button
-            type="button"
-            onClick={() => {
-              setSortBy("");
-              setFilterCategory("");
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            Clear Filters
-          </button>
-        )}
-      </div>
-
-      {/* ========= BEGIN: Form Grid (Left & Right Panels) ========== */}
+      {/* Form Grid (Left & Right Panels) */}
       <div className="form-grid">
         {/* Left panel: common + dynamic specs */}
         <div className="panel left">
@@ -847,72 +780,6 @@ function ProductForm() {
               </>
             )}
 
-            {/* TV specs */}
-            {form.category === "TV" && (
-              <>
-                <div className="field-group">
-                  <label>Screen Size</label>
-                  <input
-                    name="screenSize"
-                    placeholder="e.g., 55 inch"
-                    value={form.screenSize}
-                    onChange={handleChange}
-                  />
-                </div>
-                <div className="field-group">
-                  <label>Resolution</label>
-                  <select
-                    name="resolution"
-                    value={form.resolution}
-                    onChange={handleChange}
-                  >
-                    <option value="">Select</option>
-                    {tvResolutionOptions.map((r) => (
-                      <option key={r} value={r}>
-                        {r}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="field-group">
-                  <label>Panel Type</label>
-                  <select
-                    name="panelType"
-                    value={form.panelType}
-                    onChange={handleChange}
-                  >
-                    <option value="">Select</option>
-                    {panelOptions.map((p) => (
-                      <option key={p} value={p}>
-                        {p}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="pill-group">
-                  <div className="label">Smart Features</div>
-                  <div className="pills">
-                    {[
-                      "Netflix",
-                      "YouTube",
-                      "Voice Control",
-                      "Screen Casting",
-                    ].map((f) => (
-                      <div
-                        key={f}
-                        className={`pill ${
-                          form.smartFeatures?.includes(f) ? "selected" : ""
-                        }`}
-                        onClick={() => toggleArrayOption("smartFeatures", f)}
-                      >
-                        {f}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </>
-            )}
-
             {/* Earbuds specs */}
             {form.category === "Earbuds" && (
               <>
@@ -1012,7 +879,6 @@ function ProductForm() {
           </div>
         </div>
       </div>
-      {/* ========= END: Form Grid (Left & Right Panels) ========== */}
 
       {/* Existing products list */}
       <div className="existing-products">
@@ -1104,16 +970,6 @@ function ProductForm() {
                         <strong>Screen Size:</strong> {p.screenSize}
                       </p>
                     )}
-                    {p.resolution && (
-                      <p>
-                        <strong>Resolution:</strong> {p.resolution}
-                      </p>
-                    )}
-                    {p.panelType && (
-                      <p>
-                        <strong>Panel:</strong> {p.panelType}
-                      </p>
-                    )}
                     {p.features && p.features.length > 0 && (
                       <p>
                         <strong>Features:</strong> {p.features.join(", ")}
@@ -1134,22 +990,6 @@ function ProductForm() {
                   >
                     <button
                       className="view-button"
-                      onClick={() => setModalProduct(p)}
-                      style={{
-                        background: "#0275d8",
-                        color: "#fff",
-                        border: "none",
-                        padding: "8px 14px",
-                        cursor: "pointer",
-                        borderRadius: "4px",
-                        fontWeight: "600",
-                      }}
-                    >
-                      View Details
-                    </button>
-
-                    <button
-                      className="view-button"
                       onClick={() => handleEdit(p)}
                       style={{
                         background: "#28a745",
@@ -1163,7 +1003,6 @@ function ProductForm() {
                     >
                       Edit
                     </button>
-
                     <button
                       className="view-button"
                       onClick={() => confirmDelete(p.id)}

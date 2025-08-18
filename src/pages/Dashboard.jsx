@@ -35,6 +35,10 @@ import {
   PieChart,
   Pie,
   Cell,
+  LineChart,
+  Line,
+  AreaChart,
+  Area,
 } from "recharts";
 
 function Dashboard() {
@@ -347,6 +351,7 @@ function Dashboard() {
           {role === "ROLE_ADMIN" && activeSection === "" && (
             <div className="charts-wrapper" data-aos="zoom-in">
               <h3 className="charts-title">Dashboard Overview</h3>
+              {/* Charts Wrapper */}
               <div className="charts-container">
                 {/* Bar Chart */}
                 <div className="chart-box">
@@ -378,16 +383,19 @@ function Dashboard() {
                         dataKey="value"
                         nameKey="name"
                         outerRadius={120}
-                        fill="#8884d8"
                         label
                       >
                         {chartData.map((entry, index) => (
                           <Cell
                             key={`cell-${index}`}
                             fill={
-                              ["#007AFF", "#5856D6", "#FF3B30", "#34C759"][
-                                index % 4
-                              ]
+                              [
+                                "#007AFF",
+                                "#FF9500",
+                                "#34C759",
+                                "#FF3B30",
+                                "#AF52DE",
+                              ][index % 5]
                             }
                           />
                         ))}
@@ -395,6 +403,65 @@ function Dashboard() {
                       <Tooltip />
                       <Legend />
                     </PieChart>
+                  </ResponsiveContainer>
+                </div>
+
+                {/* Line Chart */}
+                <div className="chart-box">
+                  <ResponsiveContainer width="100%" height={300}>
+                    <LineChart data={chartData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="name" />
+                      <YAxis />
+                      <Tooltip />
+                      <Legend />
+                      <Line
+                        type="monotone"
+                        dataKey="value"
+                        stroke="#FF3B30"
+                        strokeWidth={3}
+                        dot={{ r: 6, fill: "#FF9500" }}
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+
+                {/* Area Chart */}
+                <div className="chart-box">
+                  <ResponsiveContainer width="100%" height={300}>
+                    <AreaChart data={chartData}>
+                      <defs>
+                        <linearGradient
+                          id="colorValue"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="5%"
+                            stopColor="#34C759"
+                            stopOpacity={0.8}
+                          />
+                          <stop
+                            offset="95%"
+                            stopColor="#34C759"
+                            stopOpacity={0}
+                          />
+                        </linearGradient>
+                      </defs>
+                      <XAxis dataKey="name" />
+                      <YAxis />
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <Tooltip />
+                      <Area
+                        type="monotone"
+                        dataKey="value"
+                        stroke="#34C759"
+                        fillOpacity={1}
+                        fill="url(#colorValue)"
+                      />
+                    </AreaChart>
                   </ResponsiveContainer>
                 </div>
               </div>
