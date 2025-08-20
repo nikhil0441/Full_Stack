@@ -19,8 +19,11 @@
     "bootstrap": "^5.3.7",
     "chart.js": "^4.5.0",
     "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
     "framer-motion": "^12.23.12",
     "lucide-react": "^0.536.0",
+    "openai": "^5.12.2",
     "prop-types": "^15.8.1",
     "react": "^19.1.0",
     "react-bootstrap": "^2.10.10",
@@ -43,5 +46,18 @@
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^16.0.0",
     "vite": "^6.3.5"
-  }
+  },
+  "main": "eslint.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nikhil0441/Full_Stack.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/nikhil0441/Full_Stack/issues"
+  },
+  "homepage": "https://github.com/nikhil0441/Full_Stack#readme",
+  "description": ""
 }

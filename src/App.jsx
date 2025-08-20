@@ -20,10 +20,13 @@ import HomePage from "./pages/HomePage";
 import ProductDetails from "./pages/ProductDetails";
 import SupportChat from "./pages/SupportChat";
 import Store from "./pages/store";
-import Navbar from "./component/NavBar";
-import Footer from "./component/Footer";
-import AdminDashboard from "./pages/Dashboard";
 import Enteniment from "./pages/Enteniment";
+import AdminDashboard from "./pages/Dashboard";
+
+// Components
+import Navbar from "./component/Navbar";
+import Footer from "./component/Footer";
+import Chatbot from "./component/Chatbot"; // ✅ FIXED: Import Chatbot
 
 // Styles
 import "./css/App.css";
@@ -32,7 +35,7 @@ function App() {
   const [cartCount, setCartCount] = useState(0);
   const [username, setUsername] = useState(localStorage.getItem("username"));
 
-  // Fetch cart count on mount or when username changes
+  // Fetch cart count whenever username changes
   useEffect(() => {
     const fetchCartCount = async () => {
       if (username) {
@@ -73,10 +76,10 @@ function App() {
         closeOnClick
         draggable
         hideProgressBar={false}
-        newestOnTop={true}
+        newestOnTop
         toastStyle={{
           fontFamily: "'Poppins', sans-serif",
-          fontWeight: "600",
+          fontWeight: 600,
           borderRadius: "8px",
         }}
       />
@@ -107,6 +110,7 @@ function App() {
           <Route path="/products/store" element={<Store />} />
           <Route path="/support" element={<SupportChat />} />
           <Route path="/enteniment" element={<Enteniment />} />
+
           {/* Product Details */}
           <Route
             path="/product/:id"
@@ -114,6 +118,9 @@ function App() {
           />
         </Routes>
       </div>
+
+      {/* ✅ Chatbot */}
+      <Chatbot />
 
       {/* Footer */}
       <Footer />
