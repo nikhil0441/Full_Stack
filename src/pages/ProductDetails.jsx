@@ -25,6 +25,7 @@ export default function ProductDetails({ setCartCount }) {
     }
   }, [id]);
 
+  // ---------------- FETCH PRODUCT ----------------
   const fetchProduct = async () => {
     try {
       const res = await API.get(`/user/products/${id}`);
@@ -38,22 +39,25 @@ export default function ProductDetails({ setCartCount }) {
         setMainImg(productData.imageUrls[0]);
       }
 
+      // Pick default variant values (first option)
       const initialVariants = {};
-      if (productData.ram?.length > 0) initialVariants.ram = productData.ram;
+      if (productData.ram?.length > 0) initialVariants.ram = productData.ram[0];
       if (productData.storage?.length > 0)
-        initialVariants.storage = productData.storage;
+        initialVariants.storage = productData.storage[0];
       if (productData.color?.length > 0)
-        initialVariants.color = productData.color;
+        initialVariants.color = productData.color[0];
       setSelectedVariants(initialVariants);
     } catch (err) {
       console.error(err);
     }
   };
 
+  // ---------------- HANDLE VARIANT CHANGE ----------------
   const handleVariantChange = (variantName, value) => {
     setSelectedVariants((prev) => ({ ...prev, [variantName]: value }));
   };
 
+  // ---------------- FETCH RATINGS ----------------
   const fetchRatings = async () => {
     try {
       const res = await API.get(`/api/ratings/${id}`);
@@ -86,31 +90,42 @@ export default function ProductDetails({ setCartCount }) {
     }
   };
 
-  const addToCart = async () => {
-    try {
-      const username = localStorage.getItem("username");
-      await API.post(`/api/cart/add`, null, {
-        params: {
-          productId: product.id,
-          quantity: 1,
-          username,
-          selectedImage: mainImg,
-          ...selectedVariants,
-        },
-      });
+  // ---------------- ADD TO CART ----------------
+ const addToCart = async () => {
+   try {
+     const username = localStorage.getItem("username");
+     const token = localStorage.getItem("token"); // make sure you store JWT in localStorage
 
-      const res = await API.get("/api/cart/count", {
-        params: { username },
-      });
-      if (typeof setCartCount === "function") {
-        setCartCount(res.data);
-      }
-      setMsg("✅ Product added to cart!");
-    } catch (err) {
-      console.error(err);
-      setMsg("❌ Error adding to cart");
-    }
-  };
+     const payload = {
+       productId: product.id,
+       quantity: 1,
+       username,
+       selectedImage: mainImg,
+       selectedRam: selectedVariants.ram || null,
+       selectedStorage: selectedVariants.storage || null,
+       selectedColor: selectedVariants.color || null,
+     };
+
+     await API.post(`/api/cart/add`, payload, {
+       headers: {
+         Authorization: `Bearer ${token}`, // send JWT token
+       },
+     });
+
+     const res = await API.get("/api/cart/count", {
+       params: { username },
+       headers: {
+         Authorization: `Bearer ${token}`, // send token for GET as well
+       },
+     });
+
+     if (typeof setCartCount === "function") setCartCount(res.data);
+     setMsg("✅ Product added to cart!");
+   } catch (err) {
+     console.error(err);
+     setMsg("❌ Error adding to cart");
+   }
+ };
 
   const handleAddToCart = () => {
     const username = localStorage.getItem("username");
@@ -156,7 +171,6 @@ export default function ProductDetails({ setCartCount }) {
       </div>
 
       <div className="product-details-right">
-        {/* --- FIX: ADDED BRAND NAME DISPLAY --- */}
         {product.brand && <h3 className="product-brand">{product.brand}</h3>}
 
         <h2>{product.name}</h2>
