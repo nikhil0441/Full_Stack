@@ -49,11 +49,13 @@ function Cart({ setCartCount }) {
       const res = await API.get("/api/cart", { params: { username } });
       const items = res.data || [];
       setCartItems(items);
+
       calculateTotal(items);
+
       const count = items.reduce((acc, it) => acc + (it.quantity || 0), 0);
       setCartCount(count);
     } catch (err) {
-      console.error(err);
+      console.error("❌ Fetch cart error:", err);
       toast.error("Error fetching cart");
     }
   };
@@ -66,7 +68,7 @@ function Cart({ setCartCount }) {
     }, 0);
 
     const gstAmount = parseFloat((base * 0.12).toFixed(2));
-    let delivery = base < 10000 ? 50 : 0;
+    const delivery = base < 10000 && base > 0 ? 50 : 0;
     let disc = 0;
 
     if (appliedPromo === "SAVE10") {
@@ -98,25 +100,35 @@ function Cart({ setCartCount }) {
   const updateQuantity = async (id, newQuantity) => {
     if (newQuantity < 1) return;
     try {
-      await API.post(`/api/cart/update`, null, {
-        params: { id, quantity: newQuantity },
-      });
-      await fetchCart();
+      await API.post(`/api/cart/update`, { id, quantity: newQuantity });
+      fetchCart();
     } catch (err) {
-      console.error(err);
+      console.error("❌ Update qty error:", err);
       toast.error("Error updating quantity");
     }
   };
 
   const deleteCartItem = async (id) => {
-    if (!window.confirm("Do you want to remove Item from cart")) return;
+    if (!window.confirm("Do you want to remove this item from cart?")) return;
     try {
-      await API.post(`/api/cart/remove`, null, { params: { id } });
-      await fetchCart();
+      await API.post(`/api/cart/remove`, { id });
+      fetchCart();
     } catch (err) {
-      console.error(err);
+      console.error("❌ Delete item error:", err);
       toast.error("Error deleting item");
     }
+  };
+
+  // ---- Razorpay Checkout ----
+  const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+      if (window.Razorpay) return resolve(true);
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
   };
 
   const handleCheckout = async () => {
@@ -124,14 +136,21 @@ function Cart({ setCartCount }) {
       toast.warning("Cart is empty.");
       return;
     }
+
+    const res = await loadRazorpayScript();
+    if (!res) {
+      toast.error("Razorpay SDK failed to load.");
+      return;
+    }
+
     try {
-      const res = await API.post("/api/payment/create-order", {
+      const response = await API.post("/api/payment/create-order", {
         amount: grandTotal,
         currency: "INR",
-        username: username,
+        username,
       });
 
-      const { orderId, razorpayKey } = res.data;
+      const { orderId, razorpayKey } = response.data;
 
       const options = {
         key: razorpayKey,
@@ -140,39 +159,35 @@ function Cart({ setCartCount }) {
         name: "My Shop",
         description: "Order Payment",
         order_id: orderId,
-        handler: async (response) => {
+        handler: async (paymentRes) => {
           try {
             await API.post("/api/payment/verify", {
-              razorpayPaymentId: response.razorpay_payment_id,
-              razorpayOrderId: response.razorpay_order_id,
-              razorpaySignature: response.razorpay_signature,
-              username: username,
+              razorpayPaymentId: paymentRes.razorpay_payment_id,
+              razorpayOrderId: paymentRes.razorpay_order_id,
+              razorpaySignature: paymentRes.razorpay_signature,
+              username,
             });
 
-            await API.post("/api/cart/checkout", null, {
-              params: { username },
-            });
+            await API.post("/api/cart/checkout", { username });
 
-            toast.success("Payment successful! Cart cleared.");
+            toast.success("✅ Payment successful! Cart cleared.");
             setCartCount(0);
             setPromoCode("");
             setAppliedPromo(null);
             fetchCart();
           } catch (verifyErr) {
-            console.error("Verification/checkout error:", verifyErr);
-            toast.error("Payment succeeded but some step failed.");
+            console.error("❌ Verify/checkout error:", verifyErr);
+            toast.error("Payment succeeded but verification failed.");
           }
         },
-        theme: {
-          color: "#3399cc",
-        },
+        theme: { color: "#3399cc" },
       };
 
       const rzp = new window.Razorpay(options);
       rzp.open();
     } catch (err) {
-      console.error(err);
-      toast.error("Payment failed");
+      console.error("❌ Payment error:", err);
+      toast.error("Payment failed, please try again.");
     }
   };
 
@@ -183,7 +198,9 @@ function Cart({ setCartCount }) {
       <p>
         <strong>User:</strong> {username || "Not logged in"}
       </p>
+
       {msg && <div className="alert alert-info">{msg}</div>}
+
       {cartItems.length === 0 && !msg && (
         <div className="alert alert-secondary">Your cart is empty.</div>
       )}
@@ -235,25 +252,19 @@ function Cart({ setCartCount }) {
                         </td>
                         <td>
                           {item.selectedRam && (
-                            <div>
-                              <small>
-                                <strong>RAM:</strong> {item.selectedRam}
-                              </small>
-                            </div>
+                            <small>
+                              <strong>RAM:</strong> {item.selectedRam}
+                            </small>
                           )}
                           {item.selectedStorage && (
-                            <div>
-                              <small>
-                                <strong>Storage:</strong> {item.selectedStorage}
-                              </small>
-                            </div>
+                            <small className="d-block">
+                              <strong>Storage:</strong> {item.selectedStorage}
+                            </small>
                           )}
                           {item.selectedColor && (
-                            <div>
-                              <small>
-                                <strong>Color:</strong> {item.selectedColor}
-                              </small>
-                            </div>
+                            <small className="d-block">
+                              <strong>Color:</strong> {item.selectedColor}
+                            </small>
                           )}
                         </td>
                         <td>₹{price}</td>

@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import API from "./api";
 import StarRatings from "react-star-ratings";
+import { ToastContainer, toast } from "react-toastify"; // ✅ Import Toastify
+import "react-toastify/dist/ReactToastify.css"; // ✅ Import CSS
 import "./ProductDetails.css";
 
 export default function ProductDetails({ setCartCount }) {
@@ -12,7 +14,6 @@ export default function ProductDetails({ setCartCount }) {
   const [canRate, setCanRate] = useState(false);
   const [myRating, setMyRating] = useState(0);
   const [myComment, setMyComment] = useState("");
-  const [msg, setMsg] = useState("");
 
   const [selectedVariants, setSelectedVariants] = useState({});
   const navigate = useNavigate();
@@ -39,7 +40,6 @@ export default function ProductDetails({ setCartCount }) {
         setMainImg(productData.imageUrls[0]);
       }
 
-      // Pick default variant values (first option)
       const initialVariants = {};
       if (productData.ram?.length > 0) initialVariants.ram = productData.ram[0];
       if (productData.storage?.length > 0)
@@ -48,7 +48,8 @@ export default function ProductDetails({ setCartCount }) {
         initialVariants.color = productData.color[0];
       setSelectedVariants(initialVariants);
     } catch (err) {
-      console.error(err);
+      console.error("Error fetching product:", err);
+      toast.error("❌ Failed to fetch product details"); // ✅ Toastify
     }
   };
 
@@ -63,7 +64,8 @@ export default function ProductDetails({ setCartCount }) {
       const res = await API.get(`/api/ratings/${id}`);
       setRatings(res.data);
     } catch (err) {
-      console.error("Error fetching ratings", err);
+      console.error("Error fetching ratings:", err);
+      toast.error("❌ Failed to fetch ratings");
     }
   };
 
@@ -72,7 +74,7 @@ export default function ProductDetails({ setCartCount }) {
       const res = await API.get(`/api/ratings/${id}/can-rate`);
       setCanRate(res.data);
     } catch (err) {
-      console.error("Error checking if can rate", err);
+      console.error("Error checking if can rate:", err);
     }
   };
 
@@ -85,52 +87,57 @@ export default function ProductDetails({ setCartCount }) {
       setMyRating(0);
       setMyComment("");
       fetchRatings();
+      toast.success("✅ Rating submitted successfully!"); // ✅ Toastify
     } catch (err) {
-      console.error("Error submitting rating", err);
+      console.error("Error submitting rating:", err);
+      toast.error("❌ Failed to submit rating");
     }
   };
 
   // ---------------- ADD TO CART ----------------
- const addToCart = async () => {
-   try {
-     const username = localStorage.getItem("username");
-     const token = localStorage.getItem("token"); // make sure you store JWT in localStorage
+  const addToCart = async () => {
+    try {
+      const username = localStorage.getItem("username");
+      const token = localStorage.getItem("token");
 
-     const payload = {
-       productId: product.id,
-       quantity: 1,
-       username,
-       selectedImage: mainImg,
-       selectedRam: selectedVariants.ram || null,
-       selectedStorage: selectedVariants.storage || null,
-       selectedColor: selectedVariants.color || null,
-     };
+      if (!product?.id) {
+        toast.error("⚠️ Product ID missing, cannot add to cart."); // ✅ Toastify
+        return;
+      }
 
-     await API.post(`/api/cart/add`, payload, {
-       headers: {
-         Authorization: `Bearer ${token}`, // send JWT token
-       },
-     });
+      const payload = {
+        productId: product.id,
+        quantity: 1,
+        username,
+        selectedImage: mainImg,
+        selectedRam: selectedVariants.ram || null,
+        selectedStorage: selectedVariants.storage || null,
+        selectedColor: selectedVariants.color || null,
+      };
 
-     const res = await API.get("/api/cart/count", {
-       params: { username },
-       headers: {
-         Authorization: `Bearer ${token}`, // send token for GET as well
-       },
-     });
+      console.log("📦 AddToCart Payload:", payload);
 
-     if (typeof setCartCount === "function") setCartCount(res.data);
-     setMsg("✅ Product added to cart!");
-   } catch (err) {
-     console.error(err);
-     setMsg("❌ Error adding to cart");
-   }
- };
+      await API.post(`/api/cart/add`, payload, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      const res = await API.get("/api/cart/count", {
+        params: { username },
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (typeof setCartCount === "function") setCartCount(res.data);
+      toast.success("✅ Product added to cart!"); // ✅ Toastify
+    } catch (err) {
+      console.error("Error adding to cart:", err);
+      toast.error("❌ Error adding to cart");
+    }
+  };
 
   const handleAddToCart = () => {
     const username = localStorage.getItem("username");
     if (!username) {
-      alert("Please login or register to add items to your cart.");
+      toast.warn("⚠️ Please login or register to add items to your cart."); // ✅ Toastify
       navigate("/login");
       return;
     }
@@ -147,6 +154,9 @@ export default function ProductDetails({ setCartCount }) {
 
   return (
     <div className="product-details-container">
+      {/* ✅ Toastify Container */}
+      <ToastContainer position="top-right" autoClose={3000} />
+
       <div className="product-details-left">
         <div className="main-image-wrapper">
           {mainImg ? (
@@ -307,7 +317,6 @@ export default function ProductDetails({ setCartCount }) {
         <button className="btn btn-warning" onClick={handleAddToCart}>
           <i className="fas fa-shopping-cart"></i> Add to Cart
         </button>
-        {msg && <p className="mt-2">{msg}</p>}
       </div>
 
       <div className="product-ratings">
